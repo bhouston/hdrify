@@ -169,7 +169,8 @@ export function filterTree(tree: MaTree, channel: number, streamId: number): Fil
   const multiplier: number[] = [];
   let numProps = 0;
   let usesWp = false;
-  const resolve = (n: number): number => {
+  const resolve = (start: number): number => {
+    let n = start;
     for (;;) {
       const p = tree.property[n]!;
       if (p !== 0 && p !== 1) return n;

@@ -58,6 +58,7 @@ export function extractGainMapXmp(buffer: Uint8Array): GainMapMetadata {
 
     try {
       const version = getXmlValue(xmpBlock, 'hdrgm:Version', undefined);
+      // oxlint-disable-next-line typescript/no-unnecessary-condition -- getXmlValue returns the undefined default when the tag is missing
       if (version === undefined || version === '') {
         start = str.indexOf('<x:xmpmeta', end);
         continue;

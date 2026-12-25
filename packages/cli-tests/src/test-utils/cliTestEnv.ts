@@ -49,7 +49,9 @@ export function runCli(args: string[], opts?: { cwd?: string; env?: NodeJS.Proce
     env: { ...process.env, ...opts?.env },
   });
   return {
+    // oxlint-disable-next-line typescript/no-unnecessary-condition -- spawnSync returns null output when the process fails to start
     stdout: result.stdout ?? '',
+    // oxlint-disable-next-line typescript/no-unnecessary-condition -- spawnSync returns null output when the process fails to start
     stderr: result.stderr ?? '',
     exitCode: result.status ?? (result.signal ? 1 : 0),
   };

@@ -17,9 +17,11 @@ export function encodeJPEGMetadata(
   options: EncodeJPEGMetadataOptions = {},
 ): Uint8Array {
   const format = options.format ?? 'ultrahdr';
+  // oxlint-disable-next-line typescript/no-unnecessary-condition -- validates input from JavaScript callers
   if (encodingResult.sdr.mimeType !== 'image/jpeg') {
     throw new Error('This function expects an SDR image compressed in jpeg');
   }
+  // oxlint-disable-next-line typescript/no-unnecessary-condition -- validates input from JavaScript callers
   if (encodingResult.gainMap.mimeType !== 'image/jpeg') {
     throw new Error('This function expects a GainMap image compressed in jpeg');
   }

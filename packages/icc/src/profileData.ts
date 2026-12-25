@@ -78,6 +78,7 @@ export function writeIccHeader(header: IccHeader): Uint8Array {
   sig(12, header.deviceClass);
   sig(16, header.colorSpace);
   sig(20, header.pcs);
+  // oxlint-disable-next-line typescript/no-unnecessary-condition -- validates caller-supplied headers
   if (header.creationDate.length !== 6 || header.illuminant.length !== 3) throw new Error('ICC: invalid header vector');
   header.creationDate.forEach((v, i) => uint(24 + i * 2, v, 16));
   sig(36, 'acsp');

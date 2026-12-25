@@ -53,6 +53,7 @@ const configurations = [
 function captureGpu() {
   window.gpuFrames = [];
   window.textureUploads = [];
+  // oxlint-disable-next-line typescript/no-unnecessary-condition -- WebGPU globals are missing in browsers without it
   if (!window.GPUCanvasContext || !window.GPUQueue) return;
   // Readback is test instrumentation; production canvases need only RENDER_ATTACHMENT.
   // oxlint-disable-next-line typescript/unbound-method -- the original receiver is restored with .call
@@ -192,6 +193,7 @@ try {
         const gl = document.createElement('canvas').getContext('webgl2');
         const debug = gl?.getExtension('WEBGL_debug_renderer_info');
         const renderer = gl?.getParameter(debug ? debug.UNMASKED_RENDERER_WEBGL : gl.RENDERER);
+        // oxlint-disable-next-line typescript/no-unnecessary-condition -- WebGPU globals are missing in browsers without it
         const adapter = navigator.gpu ? await navigator.gpu.requestAdapter() : null;
         return {
           mode: canvas.dataset.displayMode,

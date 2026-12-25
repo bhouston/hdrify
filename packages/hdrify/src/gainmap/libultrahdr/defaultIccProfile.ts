@@ -10,7 +10,7 @@ let cached: Uint8Array | null = null;
 
 /** Default ICC profile (APP2 payload) to embed in Ultra HDR JPEGs for Apple Preview recognition. */
 export function getDefaultIccProfile(): Uint8Array {
-  if (!cached) cached = buildSrgbIccPayload();
+  cached ??= buildSrgbIccPayload();
   return cached;
 }
 

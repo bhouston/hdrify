@@ -1,4 +1,5 @@
 import * as fs from 'node:fs';
+import type { IccProfile } from 'hdrify-icc';
 import { describe, expect, it } from 'vitest';
 import { applyMatrix3ToFloat32Array, getLinearToLinearMatrix } from '../color/matrixConversion.js';
 import { ASSETS, readPfm } from './jxlTestAssets.js';
@@ -121,7 +122,7 @@ it('retains original chromaticities for enum and custom colour declarations', ()
 });
 
 /** Header of an asset with its embedded ICC profile edited. */
-const withProfile = async (name: string, edit: (p: import('hdrify-icc').IccProfile) => void) => {
+const withProfile = async (name: string, edit: (p: IccProfile) => void) => {
   const { readIccProfile, writeIccProfile } = await import('hdrify-icc');
   const { JxlBitReader } = await import('./jxlBitReader.js');
   const { readImageHeader } = await import('./jxlImageHeader.js');

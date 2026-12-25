@@ -68,7 +68,7 @@ describe('icc 4.0.0 header compatibility', () => {
     expect(parse(b)).toStrictEqual({ version: undefined, intent: undefined });
     expect(parse(b)).toStrictEqual(referenceParse(b));
     for (const offset of signatureFields) {
-      const only = b.slice();
+      const only = b.subarray();
       only.write('cust', offset);
       expect(parse(only)).toStrictEqual(referenceParse(only));
     }

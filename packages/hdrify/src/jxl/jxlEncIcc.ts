@@ -5,11 +5,12 @@ import { iccContext } from './jxlImageHeader.js';
 
 function varint(value: number): number[] {
   const bytes: number[] = [];
+  let v = value;
   do {
-    const rest = Math.floor(value / 128);
-    bytes.push((value % 128) | (rest ? 128 : 0));
-    value = rest;
-  } while (value);
+    const rest = Math.floor(v / 128);
+    bytes.push((v % 128) | (rest ? 128 : 0));
+    v = rest;
+  } while (v);
   return bytes;
 }
 

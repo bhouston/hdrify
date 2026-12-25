@@ -439,7 +439,7 @@ function Index() {
                   <dt className="text-foreground">Height</dt>
                   <dd>{hdrifyImage.height}</dd>
                 </div>
-                {hdrifyImage.metadata?.compression != null && (
+                {hdrifyImage.metadata?.compression !== null && hdrifyImage.metadata?.compression !== undefined && (
                   <div className="flex justify-between gap-4">
                     <dt className="text-foreground">Compression</dt>
                     <dd>
@@ -448,7 +448,8 @@ function Index() {
                     </dd>
                   </div>
                 )}
-                {hdrifyImage.metadata?.format != null &&
+                {hdrifyImage.metadata?.format !== null &&
+                  hdrifyImage.metadata?.format !== undefined &&
                   (hdrifyImage.metadata.format === 'ultrahdr' || hdrifyImage.metadata.format === 'adobe-gainmap') && (
                     <div className="flex justify-between gap-4">
                       <dt className="text-foreground">Gain map format</dt>

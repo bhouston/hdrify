@@ -1,3 +1,4 @@
+/* oxlint-disable typescript/no-unnecessary-condition -- tests are outside the tsconfig, so indexed access is typed as always defined */
 import { describe, expect, it } from 'vitest';
 import { createGradientImage } from './createGradientImage.js';
 

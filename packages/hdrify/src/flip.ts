@@ -15,7 +15,9 @@ export interface FlipImageOptions {
  */
 export function flipImage(image: HdrifyImage, options: FlipImageOptions = {}): HdrifyImage {
   const { x = 1, y = 1 } = options;
+  // oxlint-disable-next-line typescript/no-unnecessary-condition -- validates arguments from JavaScript callers
   if (x !== 1 && x !== -1) throw new Error(`flipImage: x must be 1 or -1, got ${String(x)}`);
+  // oxlint-disable-next-line typescript/no-unnecessary-condition -- validates arguments from JavaScript callers
   if (y !== 1 && y !== -1) throw new Error(`flipImage: y must be 1 or -1, got ${String(y)}`);
 
   const { width, height, data } = image;

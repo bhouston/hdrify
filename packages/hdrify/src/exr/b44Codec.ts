@@ -9,11 +9,11 @@ import { decodeFloat16, encodeFloat16 } from './halfFloat.js';
 const BIAS = 0x20;
 
 function shiftAndRound(x: number, shift: number): number {
-  x <<= 1;
+  const doubled = x << 1;
   const a = (1 << shift) - 1;
-  shift += 1;
-  const b = (x >> shift) & 1;
-  return (x + a + b) >> shift;
+  const s = shift + 1;
+  const b = (doubled >> s) & 1;
+  return (doubled + a + b) >> s;
 }
 
 // Lazily-built 64K-entry LUTs for B44's optional linear<->log conversion (gated by channel.pLinear).

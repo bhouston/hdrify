@@ -100,9 +100,11 @@ function writeMarker(buffer: Uint8Array, startPos: number, marker: number, data?
 export function assembleJpegWithGainMap(options: AssembleJpegOptions): Uint8Array {
   const { sdr, gainMap, metadata, exif: externalExif, iccPayloads = [] } = options;
 
+  // oxlint-disable-next-line typescript/no-unnecessary-condition -- validates input from JavaScript callers
   if (sdr.mimeType !== 'image/jpeg') {
     throw new Error('SDR image must be JPEG format');
   }
+  // oxlint-disable-next-line typescript/no-unnecessary-condition -- validates input from JavaScript callers
   if (gainMap.mimeType !== 'image/jpeg') {
     throw new Error('Gain map image must be JPEG format');
   }

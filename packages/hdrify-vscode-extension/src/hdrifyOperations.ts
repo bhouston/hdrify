@@ -41,8 +41,10 @@ export async function convertToFormat(
   options?: ConvertOptions,
 ): Promise<void> {
   const config = getConfig();
+  // oxlint-disable-next-line typescript/no-unnecessary-condition -- a user setting can be null
   const quality = Math.max(0, Math.min(100, config.get<number>('conversionQuality', 90) ?? 90));
   const leaveOriginal = config.get<boolean>('leaveOriginalWhenChangingFormat', false);
+  // oxlint-disable-next-line typescript/no-unnecessary-condition -- a user setting can be null
   const exrCompressionStr = (config.get<string>('exrCompression', 'piz') ?? 'piz').toLowerCase();
   const exrCompression: ExrCompression =
     exrCompressionStr in EXR_COMPRESSION_CODES ? (exrCompressionStr as ExrCompression) : 'piz';
@@ -65,6 +67,7 @@ export async function convertToFormat(
       const encoding = encodeGainMap(image, { toneMapping: 'neutral' });
       const bytes = writeJpegGainMap(encoding, { quality });
       await vscode.workspace.fs.writeFile(vscode.Uri.file(outputPath), bytes);
+      // oxlint-disable-next-line typescript/no-unnecessary-condition -- ignores formats added to the type later
     } else if (targetFormat === 'jxl') {
       const bitDepth = config.get<string>('jxlBitDepth', 'float16');
       if (bitDepth !== 'float16' && bitDepth !== 'float32')

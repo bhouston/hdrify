@@ -1,4 +1,4 @@
-import { readIccProfile, type IccProfile } from './index.js';
+import { readIccProfile, type IccProfile } from './profile.js';
 import { readIccTagValue } from './tags.js';
 
 export type IccVersion = '2.0' | '2.1' | '2.4' | '4.0' | '4.2' | '4.3' | '4.4';
