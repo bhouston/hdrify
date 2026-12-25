@@ -208,7 +208,7 @@ export function parseExrHeader(exrBuffer: Uint8Array): { header: ParsedExrHeader
   const displayWindow = header.displayWindow as ExrBox2i | undefined;
   const dataWindow = header.dataWindow as ExrBox2i | undefined;
   const channels = header.channels as ExrChannel[] | undefined;
-  const compression = (header.compression as number) ?? NO_COMPRESSION;
+  const compression = (header.compression as number | undefined) ?? NO_COMPRESSION;
 
   if (!(compression in EXR_COMPRESSION_NAMES)) {
     throw new Error(
@@ -218,9 +218,9 @@ export function parseExrHeader(exrBuffer: Uint8Array): { header: ParsedExrHeader
 
   // Check if required attributes exist and are valid
   if (!displayWindow || !dataWindow || !channels || channels.length === 0) {
-    const hasDisplayWindow = displayWindow !== undefined && displayWindow !== null;
-    const hasDataWindow = dataWindow !== undefined && dataWindow !== null;
-    const hasChannels = channels !== undefined && channels !== null && channels.length > 0;
+    const hasDisplayWindow = displayWindow !== undefined;
+    const hasDataWindow = dataWindow !== undefined;
+    const hasChannels = channels !== undefined && channels.length > 0;
     throw new Error(
       `Invalid EXR file: missing required header attributes. displayWindow: ${hasDisplayWindow}, dataWindow: ${hasDataWindow}, channels: ${hasChannels ? channels.length : 0}, header keys: ${Object.keys(header).join(', ')}`,
     );

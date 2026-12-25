@@ -85,6 +85,7 @@ export interface ImageViewerProps extends Partial<ImageViewerSettings> {
 }
 
 function definedSettings(settings: Partial<ImageViewerSettings>): Partial<ImageViewerSettings> {
+  // oxlint-disable-next-line typescript/no-unnecessary-condition -- props may be passed as undefined
   return Object.fromEntries(Object.entries(settings).filter(([, value]) => value !== undefined));
 }
 

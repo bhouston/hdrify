@@ -1,3 +1,4 @@
+/* oxlint-disable typescript/no-unnecessary-condition -- tests are outside the tsconfig, so indexed access is typed as always defined */
 /// <reference lib="es2023" />
 /**
  * In-memory encode → decode round-trip tests (no JPEG).
@@ -86,7 +87,7 @@ function validateSlowGradientLineByLine(
       const t = width > 1 ? x / (width - 1) : 0;
       const intensity = min + t * (max - min);
       if (error > allowed) {
-        if (firstFailureX === null) firstFailureX = x;
+        firstFailureX ??= x;
         failures.push({ x, y, intensity, decodedR: actualR, error });
       }
     }

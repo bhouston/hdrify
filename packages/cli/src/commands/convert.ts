@@ -225,7 +225,7 @@ export const command = defineCommand({
       process.exit(1);
     }
 
-    if (format !== undefined && format !== null && !isJpegGainMapExtension(outputExt)) {
+    if (format !== undefined && !isJpegGainMapExtension(outputExt)) {
       console.error(`Error: --format is only valid for JPEG output. Output format is ${outputExt}.`);
       process.exit(1);
     }

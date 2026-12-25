@@ -32,6 +32,7 @@ export async function validateHdrOutput(filePath: string): Promise<Metadata> {
 
 export async function validateWithSharp(filePath: string): Promise<Metadata> {
   const meta = await sharp(filePath).metadata();
+  // oxlint-disable-next-line typescript/no-unnecessary-condition, eslint/eqeqeq -- validates decoder metadata at runtime
   if (meta.width == null || meta.height == null) {
     throw new Error(`Sharp could not read metadata from ${filePath}`);
   }

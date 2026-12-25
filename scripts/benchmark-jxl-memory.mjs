@@ -20,11 +20,11 @@ if (isMainThread) {
     const s = await worker.getHeapStatistics().catch(() => undefined);
     if (s) peak = Math.max(peak, s.used_heap_size + s.external_memory);
   };
-  worker.on('message', async (message) => {
+  const onMessage = async (message) => {
     if (message === 'ready') {
       await sample();
       base = peak;
-      timer = setInterval(sample, 10);
+      timer = setInterval(() => void sample(), 10);
       worker.postMessage('go');
       return;
     }
@@ -37,7 +37,8 @@ if (isMainThread) {
       }),
     );
     await worker.terminate();
-  });
+  };
+  worker.on('message', (message) => void onMessage(message));
 } else {
   const moduleUrl = process.env.HDRIFY_JXL_MODULE
     ? pathToFileURL(process.env.HDRIFY_JXL_MODULE)

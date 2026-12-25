@@ -50,6 +50,7 @@ export async function runCli(argv: string[]): Promise<unknown> {
         y.showHelp();
         throw new HelpShownError();
       }
+      // oxlint-disable-next-line typescript/no-unnecessary-condition -- yargs passes no error for validation failures
       if (err) throw err;
       throw new Error(msg);
     });

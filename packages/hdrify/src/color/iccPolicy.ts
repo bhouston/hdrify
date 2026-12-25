@@ -40,6 +40,7 @@ export function interpretIccProfile(icc: Uint8Array, format: string): IccColorIn
     const transferFunction = ({ 1: 'bt709', 8: 'linear', 13: 'srgb', 16: 'pq', 18: 'hlg' } as const)[
       cicp.transfer as 1
     ];
+    // oxlint-disable-next-line typescript/no-unnecessary-condition -- the lookups above miss for unlisted code points
     if (primaries && transferFunction) return { cicp: { primaries, transferFunction } };
   }
   const rgb = readIccRgbTransform(p);

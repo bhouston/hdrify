@@ -45,6 +45,7 @@ try {
   if (process.env.PREVIEW_SDR)
     await page.addInitScript(() => Object.defineProperty(navigator, 'gpu', { value: undefined }));
   await page.addInitScript(() => {
+    // oxlint-disable-next-line typescript/no-unnecessary-condition -- WebGPU globals are missing in browsers without it
     if (!window.GPUCanvasContext) return;
     // oxlint-disable-next-line typescript/unbound-method -- called below with the original context
     const configure = GPUCanvasContext.prototype.configure;
@@ -72,6 +73,7 @@ try {
     () => window.previewReady && document.querySelector('#status')?.textContent.includes('JPEG XL'),
   );
   const hardware = await page.evaluate(async () => {
+    // oxlint-disable-next-line typescript/no-unnecessary-condition -- WebGPU globals are missing in browsers without it
     const adapter = await navigator.gpu?.requestAdapter();
     const gl = document.createElement('canvas').getContext('webgl2');
     const debug = gl?.getExtension('WEBGL_debug_renderer_info');

@@ -6,8 +6,9 @@
 
 /** Spec Mirror(): reflects an out-of-range coordinate into `[0, n)` (-1 -> 0, n -> n-1). */
 export function mirrorCoord(i: number, n: number): number {
-  while (i < 0 || i >= n) i = i < 0 ? -i - 1 : 2 * n - 1 - i;
-  return i;
+  let c = i;
+  while (c < 0 || c >= n) c = c < 0 ? -c - 1 : 2 * n - 1 - c;
+  return c;
 }
 
 /**

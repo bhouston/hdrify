@@ -190,7 +190,9 @@ function writeJxlImage(image: HdrifyImage, options: WriteJxlOptions, iccProfile?
   }
   const format = options.bitDepth ?? 'float16';
   const bitDepth = BIT_DEPTHS[format];
+  // oxlint-disable-next-line typescript/no-unnecessary-condition -- validates options from JavaScript callers
   if (!bitDepth) throw new Error(`writeJxl: unsupported bitDepth ${format}`);
+  // oxlint-disable-next-line typescript/no-unnecessary-condition -- validates options from JavaScript callers
   if (options.effort !== undefined && options.effort !== 'standard' && options.effort !== 'high') {
     throw new Error('writeJxl: effort must be standard or high');
   }
@@ -711,7 +713,7 @@ function tokenize(
                 );
         // Residuals wrap to int32 like the decoder's 32-bit sample arithmetic.
         values[k] = packSigned((p[row + x]! - pred - offset) | 0);
-        if (sample && capture)
+        if (sample)
           capture.samples.push({
             context: ctx,
             properties: properties.slice(),

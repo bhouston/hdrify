@@ -91,7 +91,7 @@ export function activate(context: vscode.ExtensionContext): void {
   }
 
   context.subscriptions.push(
-    vscode.commands.registerCommand('hdrify.openHdrPreview', async (uri: vscode.Uri) => {
+    vscode.commands.registerCommand('hdrify.openHdrPreview', async (uri?: vscode.Uri) => {
       const resource = uri ?? getSelectedFileUri();
       if (!resource) {
         vscode.window.showErrorMessage('HDRify: No file selected. Right-click a JPEG in the Explorer.');

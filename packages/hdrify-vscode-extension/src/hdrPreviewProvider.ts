@@ -24,6 +24,7 @@ export class HdrPreviewProvider implements vscode.CustomReadonlyEditorProvider<H
     const resource = (name: string) => webview.asWebviewUri(vscode.Uri.joinPath(media, name)).toString();
     // Attach before assigning HTML: the React webview may announce readiness immediately.
     const listener = webview.onDidReceiveMessage((msg: { type?: string }) => {
+      // oxlint-disable-next-line typescript/no-unnecessary-condition -- webview messages are untrusted
       if (msg?.type !== 'ready') return;
       const payload: PreviewUpdate = { type: 'update', fileName: document.fileName, data: document.data };
       // VS Code's webview API posts only to this panel.

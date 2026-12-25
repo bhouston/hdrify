@@ -40,6 +40,7 @@ function toHalfFloat(value: number): number {
 let hdrCapability: Promise<boolean> | undefined;
 
 async function probeHdrCapability(document: Document): Promise<boolean> {
+  // oxlint-disable-next-line typescript/no-unnecessary-condition -- navigator.gpu is missing in browsers without WebGPU
   const adapter = await document.defaultView?.navigator.gpu?.requestAdapter();
   if (!adapter) return false;
   const device = await adapter.requestDevice();
@@ -71,6 +72,7 @@ export async function createWebGPUDisplay(canvas: HTMLCanvasElement, onFailure: 
   const supported = await (hdrCapability ??= probeHdrCapability(canvas.ownerDocument).catch(() => false));
   if (!supported) throw new Error('WebGPU extended FP16 presentation is not supported');
   // Adapters can create only one device; each viewer acquires its own rendering resources.
+  // oxlint-disable-next-line typescript/no-unnecessary-condition -- navigator.gpu is missing in browsers without WebGPU
   const adapter = await canvas.ownerDocument.defaultView?.navigator.gpu?.requestAdapter();
   if (!adapter) throw new Error('WebGPU is not available');
   const device = await adapter.requestDevice({

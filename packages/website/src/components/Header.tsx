@@ -25,6 +25,7 @@ export default function Header() {
           rel="noopener noreferrer"
           target="_blank"
         >
+          {/* oxlint-disable-next-line typescript/no-deprecated -- lucide has no replacement brand icon */}
           <Github className="size-5" />
           <span className="sr-only sm:not-sr-only">GitHub</span>
         </a>

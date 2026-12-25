@@ -140,9 +140,9 @@ describe('JxlXorshift128Plus', () => {
   it('4-seed form agrees with a BigInt reference over many iterations', () => {
     const M = (1n << 64n) - 1n;
     const sm = (z: bigint) => {
-      z = ((z ^ (z >> 30n)) * 0xbf58476d1ce4e5b9n) & M;
-      z = ((z ^ (z >> 27n)) * 0x94d049bb133111ebn) & M;
-      return z ^ (z >> 31n);
+      const a = ((z ^ (z >> 30n)) * 0xbf58476d1ce4e5b9n) & M;
+      const b = ((a ^ (a >> 27n)) * 0x94d049bb133111ebn) & M;
+      return b ^ (b >> 31n);
     };
     const g = 0x9e3779b97f4a7c15n;
     const s0 = [sm(((3n << 32n) + 7n + g) & M)];

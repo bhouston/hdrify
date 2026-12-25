@@ -487,14 +487,15 @@ export class JxlEntropyDecoder {
    */
   static read(br: JxlBitReader, numDists: number, allowLz77 = true): JxlEntropyDecoder {
     let lz77: Lz77Params | null = null;
+    let dists = numDists;
     if (br.readBool()) {
       if (!allowLz77) throw new Error('JXL: LZ77 not allowed here');
       const minSymbol = br.readU32(224, 512, 4096, { bits: 15, offset: 8 });
       const minLength = br.readU32(3, 4, { bits: 2, offset: 5 }, { bits: 8, offset: 9 });
       lz77 = { minSymbol, minLength, lengthConfig: readHybridUintConfig(br, 8) };
-      numDists++;
+      dists++;
     }
-    const clusters = readContextMap(br, numDists);
+    const clusters = readContextMap(br, dists);
     let numClusters = 0;
     for (const c of clusters) if (c >= numClusters) numClusters = c + 1;
 

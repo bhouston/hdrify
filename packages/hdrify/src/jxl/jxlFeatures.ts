@@ -453,9 +453,9 @@ export function readNoiseParams(br: JxlBitReader): JxlNoiseParams {
 
 const M64 = (1n << 64n) - 1n;
 function splitMix64(z: bigint): bigint {
-  z = ((z ^ (z >> 30n)) * 0xbf58476d1ce4e5b9n) & M64;
-  z = ((z ^ (z >> 27n)) * 0x94d049bb133111ebn) & M64;
-  return z ^ (z >> 31n);
+  const a = ((z ^ (z >> 30n)) * 0xbf58476d1ce4e5b9n) & M64;
+  const b = ((a ^ (a >> 27n)) * 0x94d049bb133111ebn) & M64;
+  return b ^ (b >> 31n);
 }
 const GOLDEN = 0x9e3779b97f4a7c15n;
 

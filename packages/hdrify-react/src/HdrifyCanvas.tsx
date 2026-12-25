@@ -143,6 +143,7 @@ export function HdrifyCanvas(props: HdrifyCanvasProps): React.ReactElement {
     };
     const select = async () => {
       const request = ++generation;
+      // oxlint-disable-next-line typescript/no-unnecessary-condition -- navigator.gpu is missing in browsers without WebGPU
       if (!media.matches || !view.navigator.gpu) {
         fallback();
         return;
@@ -155,6 +156,7 @@ export function HdrifyCanvas(props: HdrifyCanvasProps): React.ReactElement {
         next = await createWebGPUDisplay(candidate, () => {
           if (!disposed && request === generation) fallback();
         });
+        // oxlint-disable-next-line typescript/no-unnecessary-condition -- disposed changes while the request above is awaited
         if (disposed || request !== generation) {
           next.dispose();
           return;

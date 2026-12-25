@@ -144,11 +144,12 @@ export class JxlBitReader {
 
   /** Skip `n` bits (any count). */
   skip(n: number): void {
-    while (n > 24) {
+    let left = n;
+    while (left > 24) {
       this.readBits(24);
-      n -= 24;
+      left -= 24;
     }
-    this.readBits(n);
+    this.readBits(left);
   }
 
   /** Byte offset of the reader; only valid at a byte boundary. */

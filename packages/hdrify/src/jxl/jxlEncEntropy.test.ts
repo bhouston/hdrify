@@ -20,9 +20,10 @@ function kraftSum(lengths: Uint8Array): number {
 }
 
 function rng(seed: number): () => number {
+  let state = seed;
   return () => {
-    seed = (seed * 1103515245 + 12345) >>> 0;
-    return seed / 2 ** 32;
+    state = (state * 1103515245 + 12345) >>> 0;
+    return state / 2 ** 32;
   };
 }
 
