@@ -7,6 +7,11 @@ import { unzlibSync } from 'fflate';
 import { FLOAT, HALF, INT16_SIZE, UINT } from './exrConstants.js';
 import type { ExrChannel } from './exrTypes.js';
 
+/**
+ * @ensures result >= 2 && result <= 4
+ * @ensures (pixelType === 0) === (result === 4)
+ * @ensures (pixelType === 2) === (result === 3)
+ */
 function getPxr24BytesPerSample(pixelType: number): number {
   switch (pixelType) {
     case UINT:
@@ -20,6 +25,10 @@ function getPxr24BytesPerSample(pixelType: number): number {
   }
 }
 
+/**
+ * @ensures result === 2 || result === 4
+ * @ensures (pixelType === 0 || pixelType === 2) === (result === 4)
+ */
 function getOutputBytesPerSample(pixelType: number): number {
   switch (pixelType) {
     case UINT:

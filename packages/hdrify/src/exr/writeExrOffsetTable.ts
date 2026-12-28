@@ -60,6 +60,9 @@ export interface BuildExrOffsetTableOptions {
 /**
  * Compute the size in bytes of a single scan line block.
  * Block layout: y (4) + dataSize (4) + pixelData.
+ * @requires width >= 0 && width <= 2147483647 && lineCount >= 1 && lineCount <= 256 && bytesPerPixel >= 1 && bytesPerPixel <= 16383
+ * @ensures result >= 8
+ * @ensures result - 8 === width * lineCount * bytesPerPixel
  */
 function getBlockSize(width: number, lineCount: number, bytesPerPixel: number): number {
   const pixelDataSize = width * lineCount * bytesPerPixel;

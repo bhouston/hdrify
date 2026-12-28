@@ -58,7 +58,12 @@ export function zeroDensityContext(nonzerosLeft: number, k: number, log2Blocks: 
   return (COEFF_NUM_NONZERO_CONTEXT[nz]! + COEFF_FREQ_CONTEXT[k >> log2Blocks]!) * 2 + prev;
 }
 
-/** libjxl BlockCtxMap::NonZeroContext for a predicted non-zero count. */
+/**
+ * libjxl BlockCtxMap::NonZeroContext for a predicted non-zero count.
+ * @requires predicted >= 0 && blockCtx >= 0 && blockCtx < numClusters && numClusters <= 256
+ * @ensures result >= blockCtx && result < 37 * numClusters
+ * @ensures predicted < 64 || result === 36 * numClusters + blockCtx
+ */
 export function nonZeroContext(predicted: number, blockCtx: number, numClusters: number): number {
   const nz = Math.min(predicted, 64);
   return (nz < 8 ? nz : 4 + (nz >> 1)) * numClusters + blockCtx;

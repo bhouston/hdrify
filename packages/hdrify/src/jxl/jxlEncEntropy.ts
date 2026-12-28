@@ -19,7 +19,12 @@ export const JXL_ENC_NUM_TOKENS = 72;
 
 const MAX_CODE_LENGTH = 15;
 
-/** Token for `value` (uint32) under the hybrid uint config above (HybridUintConfig::Encode). */
+/**
+ * Token for `value` (uint32) under the hybrid uint config above (HybridUintConfig::Encode).
+ * @requires value >= 0 && value <= 4294967295
+ * @ensures value >= 16 || result === value
+ * @ensures value < 16 || (result >= 16 && result <= 71)
+ */
 export function hybridUintToken(value: number): number {
   if (value < SPLIT) return value;
   const n = 31 - Math.clz32(value);
@@ -36,7 +41,12 @@ function writeHybridUint(w: JxlBitWriter, code: PrefixCode, value: number, token
   }
 }
 
-/** ceil(log2(x + 1)), the spec's field width for a value in [0, x]. */
+/**
+ * ceil(log2(x + 1)), the spec's field width for a value in [0, x].
+ * @requires x >= 0 && x <= 4294967295
+ * @ensures result >= 0 && result <= 32
+ * @ensures (result === 0) === (x === 0)
+ */
 function bitsFor(x: number): number {
   return 32 - Math.clz32(x);
 }
@@ -396,7 +406,13 @@ export function estimateContextBits(streams: TokenStream[], numContexts: number)
   return bits;
 }
 
-/** Map a signed integer to uint32: 0, -1, 1, -2, … → 0, 1, 2, 3, … */
+/**
+ * Map a signed integer to uint32: 0, -1, 1, -2, … → 0, 1, 2, 3, …
+ * @requires v >= -2147483648 && v <= 2147483647
+ * @ensures result >= 0 && result <= 4294967295
+ * @ensures (result % 2 === 0) === (v >= 0)
+ * @ensures (result === 0) === (v === 0)
+ */
 export function packSigned(v: number): number {
   return v >= 0 ? 2 * v : -2 * v - 1;
 }

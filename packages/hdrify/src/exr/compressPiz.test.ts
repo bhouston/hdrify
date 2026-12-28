@@ -2,7 +2,9 @@
 import { describe, expect, it } from 'vitest';
 import { applyLutForward, bitmapFromData, compressPizBlock, forwardLutFromBitmap } from './compressPiz.js';
 import { decompressPiz } from './decompressPiz.js';
-import { BITMAP_SIZE, FLOAT, FLOAT32_SIZE, HALF, INT16_SIZE, USHORT_RANGE } from './exrConstants.js';
+import { BITMAP_SIZE, FLOAT, FLOAT32_SIZE, HALF, INT16_SIZE, UINT, USHORT_RANGE } from './exrConstants.js';
+import { buildExrHeaderForParsing } from './exrHeaderBuilder.js';
+import { readExr } from './readExr.js';
 import type { ExrChannel } from './exrTypes.js';
 
 /** Channels with HALF (16-bit) pixel type for PIZ round-trips; our encoder outputs 16-bit PIZ. */
@@ -64,6 +66,36 @@ describe('forwardLutFromBitmap and applyLutForward', () => {
 });
 
 describe('compressPizBlock + decompressPiz', () => {
+  for (const types of [[UINT], [HALF, UINT, FLOAT], [FLOAT, HALF, UINT]]) {
+    it(`preserves all sample words for channels ${types.join(', ')}`, () => {
+      const width = 9;
+      const height = 5;
+      const channels = types.map((pixelType, i) => ({ ...HALF_CHANNELS[i]!, pixelType }));
+      const bytes = types.reduce((sum, type) => sum + (type === HALF ? 2 : 4), 0);
+      const raw = Uint8Array.from({ length: width * height * bytes }, (_, i) => (i * 37 + 13) & 255);
+      const encoded = compressPizBlock(raw, width, height, channels);
+      expect(decompressPiz(encoded, width, channels, encoded.length, height)).toEqual(raw);
+    });
+  }
+
+  it('reads 32-bit channels after a half at odd widths', () => {
+    const channels = [
+      { name: 'B', pixelType: HALF },
+      { name: 'G', pixelType: UINT },
+      { name: 'R', pixelType: FLOAT },
+    ];
+    const header = buildExrHeaderForParsing({ width: 1, height: 1, channels });
+    const file = Buffer.alloc(header.length + 16 + 10 + 1).subarray(1);
+    file.set(header);
+    const view = new DataView(file.buffer, file.byteOffset + header.length);
+    view.setBigUint64(0, BigInt(header.length + 8), true);
+    view.setUint32(12, 10, true);
+    view.setUint16(16, 0x3c00, true);
+    view.setUint32(18, 13, true);
+    view.setFloat32(22, 3.5, true);
+    for (const input of [file, Uint8Array.from(file)]) expect(Array.from(readExr(input).data)).toEqual([3.5, 13, 1, 1]);
+  });
+
   it('round-trips half-float block', () => {
     const width = 8;
     const blockHeight = 8;

@@ -1,32 +1,27 @@
 /**
  * PIZ decompression for OpenEXR
  * PIZ compression uses blocks of 32 scanlines (or fewer for the last block)
- * Supports both 16-bit half and 32-bit float channel data (OpenEXR stores 32-bit as two u16 halves).
+ * Supports HALF, UINT and FLOAT channels, including mixed widths.
  */
 
-import {
-  A_OFFSET,
-  BITMAP_SIZE,
-  FLOAT,
-  FLOAT32_SIZE,
-  INT8_SIZE,
-  INT16_SIZE,
-  INT32_SIZE,
-  MOD_MASK,
-  USHORT_RANGE,
-} from './exrConstants.js';
+import { A_OFFSET, BITMAP_SIZE, INT8_SIZE, INT16_SIZE, INT32_SIZE, MOD_MASK, USHORT_RANGE } from './exrConstants.js';
+import { pizLayout } from './pizLayout.js';
 import type { ExrChannel } from './exrTypes.js';
 import { hufUncompress } from './pizHuffman.js';
 
-function getBytesPerChannel(pixelType: number): number {
-  if (pixelType === FLOAT) return FLOAT32_SIZE;
-  return INT16_SIZE; // HALF or other
-}
-
+/**
+ * @ensures result >= 0 && result <= 65535
+ * @ensures result === (value & 65535)
+ * @ensures value < 0 || value > 65535 || result === value
+ */
 function UInt16(value: number): number {
   return value & 0xffff;
 }
 
+/**
+ * @ensures result >= -32768 && result <= 32767
+ * @ensures value < -32768 || value > 32767 || result === value
+ */
 function Int16(value: number): number {
   const ref = UInt16(value);
   return ref > 0x7fff ? ref - 0x10000 : ref;
@@ -248,16 +243,8 @@ export function decompressPiz(
   // Read compressed data - it starts right after the bitmap
   const compressedBuffer = new Uint8Array(compressedData.buffer, compressedData.byteOffset + offset, compressedSize);
 
-  const numChannels = channels.length;
-  const primaryChannel = channels[0];
-  if (!primaryChannel) {
-    throw new Error('Invalid PIZ data: no channels');
-  }
-  const bytesPerChannel = getBytesPerChannel(primaryChannel.pixelType);
-  const u16sPerChannelValue = bytesPerChannel / INT16_SIZE; // 1 for HALF, 2 for FLOAT
-  const pixelsPerChannel = width * blockHeight;
-  const u16sPerChannel = pixelsPerChannel * u16sPerChannelValue;
-  const totalU16 = numChannels * u16sPerChannel;
+  if (!channels.length) throw new Error('Invalid PIZ data: no channels');
+  const { planes, totalWords: totalU16 } = pizLayout(channels, width, blockHeight);
   const outputBuffer = new Uint16Array(totalU16);
 
   hufUncompress(
@@ -269,41 +256,24 @@ export function decompressPiz(
     totalU16,
   );
 
-  for (let c = 0; c < numChannels; c++) {
-    const channelOffset = c * u16sPerChannel;
-    if (u16sPerChannelValue === 1) {
-      wav2Decode(outputBuffer, channelOffset, width, 1, blockHeight, width, n);
-    } else {
-      // 32-bit float: two u16 halves per value, decode low and high planes with stride 2
-      wav2Decode(outputBuffer, channelOffset, width, 2, blockHeight, width * 2, n);
-      wav2Decode(outputBuffer, channelOffset + 1, width, 2, blockHeight, width * 2, n);
+  for (const { start, stride, lineWords } of planes) {
+    for (let word = 0; word < stride; word++) {
+      wav2Decode(outputBuffer, start + word, width, stride, blockHeight, lineWords, n);
     }
   }
 
   applyLut(lut, outputBuffer, totalU16);
 
-  const resultSize = width * blockHeight * numChannels * bytesPerChannel;
-  const result = new Uint8Array(resultSize);
-  const resultView = new DataView(result.buffer, result.byteOffset, result.byteLength);
-
-  // Output is scanline-major, channel-major-per-scanline (same convention as every other codec).
+  // Restore scanline order, keeping the low and high words of 32-bit samples together.
+  const result = new Uint8Array(totalU16 * INT16_SIZE);
+  const resultView = new DataView(result.buffer);
+  let offsetOut = 0;
   for (let y = 0; y < blockHeight; y++) {
-    for (let c = 0; c < numChannels; c++) {
-      const lineOffset = (y * numChannels + c) * width * bytesPerChannel;
-      for (let x = 0; x < width; x++) {
-        const base = c * u16sPerChannel + (y * width + x) * u16sPerChannelValue;
-        if (bytesPerChannel === INT16_SIZE) {
-          resultView.setUint16(lineOffset + x * INT16_SIZE, outputBuffer[base]!, true);
-        } else {
-          resultView.setUint32(
-            lineOffset + x * FLOAT32_SIZE,
-            (outputBuffer[base + 1]! << 16) | outputBuffer[base]!,
-            true,
-          );
-        }
-      }
+    for (const { start, lineWords } of planes) {
+      const base = start + y * lineWords;
+      for (let x = 0; x < lineWords; x++, offsetOut += INT16_SIZE)
+        resultView.setUint16(offsetOut, outputBuffer[base + x]!, true);
     }
   }
-
   return result;
 }

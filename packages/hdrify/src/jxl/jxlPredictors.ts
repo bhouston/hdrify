@@ -61,11 +61,7 @@ export function readWpHeader(br: JxlBitReader): WpHeader {
  * @requires n >= -2147483648 && n <= 2147483647
  * @requires w >= -2147483648 && w <= 2147483647
  * @requires nw >= -2147483648 && nw <= 2147483647
- * @ensures result >= n || result >= w
- * @ensures result <= n || result <= w
- * @ensures nw >= n || nw >= w || result === (n > w ? n : w)
- * @ensures nw <= n || nw <= w || result === (n < w ? n : w)
- * @ensures (nw < n && nw < w) || (nw > n && nw > w) || result === n + w - nw
+ * @ensures result === Math.max(Math.min(n, w), Math.min(n + w - nw, Math.max(n, w)))
  */
 export function clampedGradient(n: number, w: number, nw: number): number {
   const m = n < w ? n : w;
@@ -140,6 +136,11 @@ function mulShift24(s: number, d: number): number {
   return hi * d + Math.floor((lo * d) / TWO24);
 }
 
+/**
+ * @requires x > 0
+ * @ensures result >= 0 && result <= 32
+ * @ensures (result === 32) === (x > 4294967295)
+ */
 function floorLog2(x: number): number {
   return x > 0xffffffff ? 32 : 31 - Math.clz32(x);
 }

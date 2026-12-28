@@ -31,6 +31,10 @@ import {
 import type { ExrChannel } from './exrTypes.js';
 import { encodeFloat16 } from './halfFloat.js';
 
+/**
+ * @ensures result === 2 || result === 4
+ * @ensures (pixelType === 1) === (result === 2)
+ */
 function getPixelTypeSize(pixelType: number): number {
   switch (pixelType) {
     case UINT:
@@ -52,7 +56,12 @@ export interface WriteExrScanBlockOptions {
   channels: ExrChannel[];
 }
 
-/** RGBA slot for a channel name, or -1 (written as 0). */
+/**
+ * RGBA slot for a channel name, or -1 (written as 0).
+ * @ensures result >= -1 && result <= 3
+ * @ensures channelName !== 'R' || result === 0
+ * @ensures channelName !== 'A' || result === 3
+ */
 function getChannelSlot(channelName: string): number {
   const n = channelName.toLowerCase();
   if (n === 'r' || n === 'red') return 0;

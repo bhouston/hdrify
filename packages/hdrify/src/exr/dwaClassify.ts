@@ -50,6 +50,10 @@ export const LEGACY_RULES: DwaRule[] = [
   { suffix: 'a', scheme: 'RLE', types: [UINT, HALF, FLOAT], cscIdx: -1, caseInsensitive: true },
 ];
 
+/**
+ * @ensures name.endsWith(result)
+ * @ensures result.length <= name.length
+ */
 export function findSuffix(name: string): string {
   const dot = name.lastIndexOf('.');
   return dot >= 0 ? name.slice(dot + 1) : name;

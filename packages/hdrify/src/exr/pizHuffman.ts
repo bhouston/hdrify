@@ -151,10 +151,17 @@ function hufUnpackEncTable(
   hufCanonicalCodeTable(hcode);
 }
 
+/**
+ * @ensures result >= 0 && result <= 63
+ * @ensures code < 0 || result === code % 64
+ */
 function hufLength(code: number): number {
   return code & 63;
 }
 
+/**
+ * @ensures result >= -33554432 && result <= 33554431
+ */
 function hufCode(code: number): number {
   return code >> 6;
 }
