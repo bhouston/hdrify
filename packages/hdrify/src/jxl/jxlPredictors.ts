@@ -56,7 +56,17 @@ export function readWpHeader(br: JxlBitReader): WpHeader {
   return { p1C, p2C, p3Ca, p3Cb, p3Cc, p3Cd, p3Ce, w };
 }
 
-/** ClampedGradient (libjxl context_predict.h): n + w - nw clamped to [min(n, w), max(n, w)]. */
+/**
+ * ClampedGradient (libjxl context_predict.h): n + w - nw clamped to [min(n, w), max(n, w)].
+ * @requires n >= -2147483648 && n <= 2147483647
+ * @requires w >= -2147483648 && w <= 2147483647
+ * @requires nw >= -2147483648 && nw <= 2147483647
+ * @ensures result >= n || result >= w
+ * @ensures result <= n || result <= w
+ * @ensures nw >= n || nw >= w || result === (n > w ? n : w)
+ * @ensures nw <= n || nw <= w || result === (n < w ? n : w)
+ * @ensures (nw < n && nw < w) || (nw > n && nw > w) || result === n + w - nw
+ */
 export function clampedGradient(n: number, w: number, nw: number): number {
   const m = n < w ? n : w;
   const M = n < w ? w : n;

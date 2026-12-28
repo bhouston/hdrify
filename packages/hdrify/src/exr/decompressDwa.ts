@@ -17,6 +17,11 @@ import type { ExrChannel } from './exrTypes.js';
 import { decodeFloat16, encodeFloat16, getHalfToFloatLut } from './halfFloat.js';
 import { hufUncompress } from './pizHuffman.js';
 
+/**
+ * EXR stores HALF (pixel type 1) in two bytes and UINT and FLOAT in four.
+ * @ensures result === 2 || result === 4
+ * @ensures (result === 2) === (pixelType === 1)
+ */
 export function channelByteSize(pixelType: number): number {
   return pixelType === HALF ? 2 : 4;
 }
