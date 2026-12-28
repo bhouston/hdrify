@@ -193,8 +193,8 @@ importers:
         specifier: ^21.2.4
         version: 21.2.4
       '@rattlescript/cli':
-        specifier: 0.0.16
-        version: 0.0.16
+        specifier: 0.0.17
+        version: 0.0.17
       '@semantic-release/commit-analyzer':
         specifier: ^13.0.1
         version: 13.0.1(semantic-release@25.0.9(supports-color@8.1.1)(typescript@7.1.2))(supports-color@8.1.1)
@@ -3874,13 +3874,13 @@ packages:
   '@radix-ui/rect@1.1.3':
     resolution: {integrity: sha512-JtyZR+mqgBibTo8xea3B6ZRmzZiM/YeVBtUkas6zMuXjAlfIFIW2FgqeM9eLyvEaYX66vr6DJMK+4U6LV0KhNw==}
 
-  '@rattlescript/cli@0.0.16':
-    resolution: {integrity: sha512-X4+t9poBVsMhZdQvXJxiaBDgiGLUVf4eoFdag917adiRJ1Z3dCGeloMuJUyXUHDZnax3It3xx0YgZsecMtAvaA==}
+  '@rattlescript/cli@0.0.17':
+    resolution: {integrity: sha512-t/inwbMTcIPI9NGBjkyJLgLkyh9SFTwsj6zwVIzuaj2YDEUXC/cRro3jHRfZfJhYLH1G7KpPI8/lpAwKfiCv1g==}
     engines: {node: '>=22.12'}
     hasBin: true
 
-  '@rattlescript/core@0.0.16':
-    resolution: {integrity: sha512-pc6AhZywlqgD+1Njdh3GCJe5VDjor5OdExrm+6uz4BmcKLnVsy+iPU9xyhGU45VGn9dm+PJc7Zr8f+/iWj3/6w==}
+  '@rattlescript/core@0.0.17':
+    resolution: {integrity: sha512-/Ho1ZluGHieEZzmklI9oLYluS5YLE73DOECjQNSWYc+G6KKXWmxUNBibGnnajZnHAdkJVkk0aeXISADwzixpBg==}
     engines: {node: '>=22.12'}
 
   '@rolldown/binding-android-arm-eabi@1.5.1':
@@ -14461,15 +14461,15 @@ snapshots:
 
   '@radix-ui/rect@1.1.3': {}
 
-  '@rattlescript/cli@0.0.16':
+  '@rattlescript/cli@0.0.17':
     dependencies:
       '@clidoc/core': 1.1.3
       '@clidoc/yargs': 1.1.3
-      '@rattlescript/core': 0.0.16
+      '@rattlescript/core': 0.0.17
       yargs: 18.2.0
       yargs-file-commands: 2.1.1(yargs@18.2.0)
 
-  '@rattlescript/core@0.0.16':
+  '@rattlescript/core@0.0.17':
     dependencies:
       typescript: 6.0.3
       z3-solver: 5.5.0

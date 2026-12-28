@@ -28,21 +28,11 @@ jobs:
           node-version-file: '.nvmrc'
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - uses: bhouston/rattlescript@6c65551ffa48db29912fb1e985da899f3d47c85d # v0.0.16
+      - id: report
+        uses: bhouston/rattlescript@ccfc558d66e12fb92ec1cf6a2c33712b09ef09e7 # v0.0.17
         with:
-          version: '0.0.16'
+          version: '0.0.17'
           args: --safe-integer --project packages/hdrify
-      # Replace this step with the check action's coverage output once the CLI supports it.
-      - name: Calculate verified coverage for the selected files
-        id: report
-        shell: bash
-        run: |
-          pnpm --silent verify --json | jq -er '
-            (.verified | length) as $verified |
-            ($verified + (.trusted | length) + (.unchecked // 0) + (.withoutContract // 0)) as $total |
-            (if $total == 0 then 0 else (10000 * $verified / $total | floor) / 100 end) |
-            "coverage=\(.)"
-          ' >> "$GITHUB_OUTPUT"
 
   badge:
     needs: verify
@@ -51,6 +41,6 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: bhouston/rattlescript/badge@7f02bf99da65722840c3921fae9296b5e98a6e44
+      - uses: bhouston/rattlescript/badge@ccfc558d66e12fb92ec1cf6a2c33712b09ef09e7 # v0.0.17
         with:
           coverage: ${{ needs.verify.outputs.coverage }}

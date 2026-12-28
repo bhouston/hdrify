@@ -34,6 +34,10 @@ const BLOCK_HEIGHT: Record<number, number> = {
 
 /**
  * Get the number of scan lines per block for the given compression type.
+ * @ensures result === 1 || result === 16 || result === 32 || result === 256
+ * @ensures (result === 256) === (compression === DWAB_COMPRESSION)
+ * @ensures (result === 16) === (compression === ZIP_COMPRESSION || compression === PXR24_COMPRESSION)
+ * @ensures (result === 32) === (compression === PIZ_COMPRESSION || compression === B44_COMPRESSION || compression === B44A_COMPRESSION || compression === DWAA_COMPRESSION)
  */
 export function getBlockHeight(compression: number): number {
   return BLOCK_HEIGHT[compression] ?? 1;

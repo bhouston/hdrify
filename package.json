@@ -29,7 +29,7 @@
     "@anolilab/semantic-release-pnpm": "^8.1.36",
     "@commitlint/cli": "^21.2.4",
     "@commitlint/config-conventional": "^21.2.4",
-    "@rattlescript/cli": "0.0.16",
+    "@rattlescript/cli": "0.0.17",
     "@semantic-release/commit-analyzer": "^13.0.1",
     "@semantic-release/github": "^12.0.10",
     "@semantic-release/release-notes-generator": "^14.1.1",
