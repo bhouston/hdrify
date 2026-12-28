@@ -160,7 +160,12 @@ export class JxlBitReader {
   }
 }
 
-/** Unpack a signed integer from its zig-zag unsigned representation (spec: UnpackSigned). */
+/**
+ * Unpack a signed integer from its zig-zag unsigned representation (spec: UnpackSigned).
+ * @requires u >= 0 && u <= 4294967295
+ * @ensures result >= -2147483648 && result <= 2147483647
+ * @ensures (result >= 0 ? 2 * result : -2 * result - 1) === u
+ */
 export function unpackSigned(u: number): number {
   return u % 2 === 0 ? u / 2 : -(u + 1) / 2;
 }
