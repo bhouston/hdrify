@@ -166,7 +166,7 @@ overrides:
   semver@>=7 <7.8.6: ^7.8.6
   sockjs>uuid: ^11.1.1
   parse5@>=7 <8.1.1: ^8.1.1
-  domutils@<4.1.0: ^4.1.0
+  domutils@<4.1.0: 4.1.2
   css-what@<8.1.0: ^8.1.0
   glob@>=10 <14.0.6: ^14.0.6
   minimatch@>=9 <11.0.8: ^11.0.8
@@ -176,6 +176,7 @@ overrides:
   conventional-changelog-conventionalcommits: 9.3.1
 
 patchedDependencies:
+  domutils@4.1.2: 2a1087306364994705f5727d3bdd171db6c00f914ad023bded62b401ccfb4bcc
   typedoc@0.28.20: 723021e6bc849f44eb0c6da42ac6c88e120c54ba9bd594b2029832b68e14865e
 
 importers:
@@ -15973,14 +15974,14 @@ snapshots:
       css-what: 8.1.0
       domelementtype: 2.3.0
       domhandler: 5.0.3
-      domutils: 4.1.2
+      domutils: 4.1.2(patch_hash=2a1087306364994705f5727d3bdd171db6c00f914ad023bded62b401ccfb4bcc)
 
   cheerio@1.0.0-rc.12:
     dependencies:
       cheerio-select: 2.1.0
       dom-serializer: 2.0.0
       domhandler: 5.0.3
-      domutils: 4.1.2
+      domutils: 4.1.2(patch_hash=2a1087306364994705f5727d3bdd171db6c00f914ad023bded62b401ccfb4bcc)
       htmlparser2: 8.0.2
       parse5: 8.1.1
       parse5-htmlparser2-tree-adapter: 7.1.0
@@ -15990,7 +15991,7 @@ snapshots:
       cheerio-select: 2.1.0
       dom-serializer: 2.0.0
       domhandler: 5.0.3
-      domutils: 4.1.2
+      domutils: 4.1.2(patch_hash=2a1087306364994705f5727d3bdd171db6c00f914ad023bded62b401ccfb4bcc)
       encoding-sniffer: 0.2.1
       htmlparser2: 10.1.0
       parse5: 8.1.1
@@ -16320,7 +16321,7 @@ snapshots:
       boolbase: 1.0.0
       css-what: 8.1.0
       domhandler: 4.3.1
-      domutils: 4.1.2
+      domutils: 4.1.2(patch_hash=2a1087306364994705f5727d3bdd171db6c00f914ad023bded62b401ccfb4bcc)
       nth-check: 2.1.1
 
   css-select@5.2.2:
@@ -16328,7 +16329,7 @@ snapshots:
       boolbase: 1.0.0
       css-what: 8.1.0
       domhandler: 5.0.3
-      domutils: 4.1.2
+      domutils: 4.1.2(patch_hash=2a1087306364994705f5727d3bdd171db6c00f914ad023bded62b401ccfb4bcc)
       nth-check: 2.1.1
 
   css-tree@2.2.1:
@@ -16550,7 +16551,7 @@ snapshots:
     dependencies:
       domelementtype: 3.0.0
 
-  domutils@4.1.2:
+  domutils@4.1.2(patch_hash=2a1087306364994705f5727d3bdd171db6c00f914ad023bded62b401ccfb4bcc):
     dependencies:
       dom-serializer: 3.2.0
       domelementtype: 3.0.0
@@ -17348,21 +17349,21 @@ snapshots:
     dependencies:
       domelementtype: 2.3.0
       domhandler: 5.0.3
-      domutils: 4.1.2
+      domutils: 4.1.2(patch_hash=2a1087306364994705f5727d3bdd171db6c00f914ad023bded62b401ccfb4bcc)
       entities: 7.0.1
 
   htmlparser2@6.1.0:
     dependencies:
       domelementtype: 2.3.0
       domhandler: 4.3.1
-      domutils: 4.1.2
+      domutils: 4.1.2(patch_hash=2a1087306364994705f5727d3bdd171db6c00f914ad023bded62b401ccfb4bcc)
       entities: 2.2.0
 
   htmlparser2@8.0.2:
     dependencies:
       domelementtype: 2.3.0
       domhandler: 5.0.3
-      domutils: 4.1.2
+      domutils: 4.1.2(patch_hash=2a1087306364994705f5727d3bdd171db6c00f914ad023bded62b401ccfb4bcc)
       entities: 4.5.0
 
   http-cache-semantics@4.3.0: {}
