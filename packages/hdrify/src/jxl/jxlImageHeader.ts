@@ -429,7 +429,11 @@ export function readImageHeader(br: JxlBitReader): JxlImageHeader {
   return h;
 }
 
-/** Number of color channels: 1 for grayscale, otherwise 3. */
+/**
+ * Number of color channels: 1 for grayscale, otherwise 3.
+ * @ensures result === 1 || result === 3
+ * @ensures (result === 1) === (h.colorEncoding.colorSpace === 'gray')
+ */
 export function numColorChannels(h: JxlImageHeader): number {
   return h.colorEncoding.colorSpace === 'gray' ? 1 : 3;
 }
@@ -466,7 +470,11 @@ export function describeColorEncoding(ce: JxlColorEncoding): JxlColorDescription
 // ---------------------------------------------------------------------------------------------------------------
 // ICC profile (ISO/IEC 18181-1 Annex B.3; libjxl icc_codec.cc / icc_codec_common.cc)
 
-/** Context for ICC byte `i` given the two previous bytes. libjxl ICCANSContext. */
+/**
+ * Context for ICC byte `i` given the two previous bytes. libjxl ICCANSContext.
+ * @ensures result >= 0 && result <= 40
+ * @ensures (result === 0) === (i <= 128)
+ */
 export function iccContext(i: number, b1: number, b2: number): number {
   if (i <= 128) return 0;
   const isAlpha = (b: number) => (b >= 0x61 && b <= 0x7a) || (b >= 0x41 && b <= 0x5a);

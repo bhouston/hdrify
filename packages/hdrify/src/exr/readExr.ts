@@ -36,6 +36,10 @@ import {
 import { parseExrHeader } from './exrHeader.js';
 import { getHalfToFloatLut } from './halfFloat.js';
 
+/**
+ * @ensures result === 2 || result === 4
+ * @ensures (pixelType === 1) === (result === 2)
+ */
 function getPixelTypeSize(pixelType: number): number {
   switch (pixelType) {
     case UINT:
@@ -253,17 +257,15 @@ export function readExr(exrBuffer: Uint8Array, options?: ReadExrOptions): Hdrify
       throw new Error(`Unsupported compression type: ${compression}`);
     }
 
-    // Typed-array row views need an aligned base; only raw-stored chunks (subarrays of the file) can be misaligned.
-    if (decompressedData.byteOffset & 3) decompressedData = decompressedData.slice();
+    // Mixed-width channels can start between 32-bit words, even in an aligned block.
     const blockBuffer = decompressedData.buffer;
-    const blockBase = decompressedData.byteOffset;
 
     for (let lineInBlock = 0; lineInBlock < linesInBlock; lineInBlock++) {
       const y = firstLineY + lineInBlock;
       if (y >= height) {
         break;
       }
-      const rowBase = blockBase + lineInBlock * bytesPerScanline;
+      const rowBase = lineInBlock * bytesPerScanline;
       const outLine = y * width * 4;
 
       for (let c = 0; c < channels.length; c++) {
@@ -271,10 +273,18 @@ export function readExr(exrBuffer: Uint8Array, options?: ReadExrOptions): Hdrify
         if (slot < 0) continue;
         const rowOffset = rowBase + channelLineOffsets[c]!;
         const pixelType = channels[c]!.pixelType;
+        const offsetInBuffer = decompressedData.byteOffset + rowOffset;
+        const sampleBytes = channelSizes[c]!;
+        // Copy only unaligned rows, including when the file itself is a Node Buffer view.
+        const aligned = offsetInBuffer % sampleBytes === 0;
+        const rowBuffer = aligned
+          ? blockBuffer
+          : Uint8Array.from(decompressedData.subarray(rowOffset, rowOffset + width * sampleBytes)).buffer;
+        const start = aligned ? offsetInBuffer : 0;
         let row: Uint16Array | Uint32Array | Float32Array;
-        if (pixelType === HALF) row = new Uint16Array(blockBuffer, rowOffset, width);
-        else if (pixelType === FLOAT) row = new Float32Array(blockBuffer, rowOffset, width);
-        else row = new Uint32Array(blockBuffer, rowOffset, width);
+        if (pixelType === HALF) row = new Uint16Array(rowBuffer, start, width);
+        else if (pixelType === FLOAT) row = new Float32Array(rowBuffer, start, width);
+        else row = new Uint32Array(rowBuffer, start, width);
 
         let o = outLine + slot;
         if (pixelType === HALF) {

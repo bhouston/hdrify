@@ -192,7 +192,11 @@ export function blendFrame(
   return { width, height, planes: out };
 }
 
-/** libjxl FrameHeader::CanBeReferenced: saved into slot fh.saveAsReference after decoding. */
+/**
+ * libjxl FrameHeader::CanBeReferenced: saved into slot fh.saveAsReference after decoding.
+ * @ensures !result || (!fh.isLast && fh.frameType !== 'lf')
+ * @ensures fh.duration === 0 || fh.saveAsReference !== 0 || !result
+ */
 export function canBeReferenced(fh: JxlFrameHeader): boolean {
   return !fh.isLast && fh.frameType !== 'lf' && (fh.duration === 0 || fh.saveAsReference !== 0);
 }

@@ -8,6 +8,10 @@ import { convertBlockToLinear, unpackB44Block14, unpackB44Block3 } from './b44Co
 import { FLOAT, FLOAT32_SIZE, HALF, INT16_SIZE, UINT } from './exrConstants.js';
 import type { ExrChannel } from './exrTypes.js';
 
+/**
+ * @ensures result === 2 || result === 4
+ * @ensures (pixelType === 0 || pixelType === 2) === (result === 4)
+ */
 function getBytesPerSample(pixelType: number): number {
   switch (pixelType) {
     case UINT:

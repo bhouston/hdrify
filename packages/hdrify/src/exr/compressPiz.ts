@@ -2,26 +2,27 @@
  * PIZ compression for OpenEXR
  * PIZ uses: bitmap + LUT + 2D Haar wavelet + Huffman encoding
  * Block size: 32 scanlines (or fewer for last block)
- * Supports both 16-bit half and 32-bit float channels (OpenEXR stores 32-bit as two u16 halves).
+ * Supports HALF, UINT and FLOAT channels, including mixed widths.
  */
 
-import {
-  A_OFFSET,
-  BITMAP_SIZE,
-  FLOAT,
-  FLOAT32_SIZE,
-  INT16_SIZE,
-  INT32_SIZE,
-  MOD_MASK,
-  USHORT_RANGE,
-} from './exrConstants.js';
+import { A_OFFSET, BITMAP_SIZE, INT16_SIZE, INT32_SIZE, MOD_MASK, USHORT_RANGE } from './exrConstants.js';
+import { pizLayout } from './pizLayout.js';
 import type { ExrChannel } from './exrTypes.js';
 import { hufCompress } from './pizHuffman.js';
 
+/**
+ * @ensures result >= 0 && result <= 65535
+ * @ensures result === (value & 65535)
+ * @ensures value < 0 || value > 65535 || result === value
+ */
 function UInt16(value: number): number {
   return value & 0xffff;
 }
 
+/**
+ * @ensures result >= -32768 && result <= 32767
+ * @ensures value < -32768 || value > 32767 || result === value
+ */
 function Int16(value: number): number {
   const ref = UInt16(value);
   return ref > 0x7fff ? ref - 0x10000 : ref;
@@ -210,90 +211,24 @@ function wav2Encode(buffer: Uint16Array, j: number, nx: number, ox: number, ny: 
   }
 }
 
-/**
- * Rearrange scanline-major, channel-major-per-scanline half-float bytes to whole-block channel-planar uint16.
- * Input: for each scanline, for each channel (header order), width values.
- * Output: [ch0..ch0(n-1), ch1.., ch2.., ...] so planar index c = channel c for PIZ stream.
- */
-function rearrangeToChannelPlanar(
-  src: Uint8Array,
-  width: number,
-  blockHeight: number,
-  channels: ExrChannel[],
-): Uint16Array {
-  const numChannels = channels.length;
-  const pixelsPerChannel = width * blockHeight;
-  const total = pixelsPerChannel * numChannels;
-  const out = new Uint16Array(total);
-  const view = new DataView(src.buffer, src.byteOffset, src.byteLength);
-
-  for (let y = 0; y < blockHeight; y++) {
-    for (let x = 0; x < width; x++) {
-      const pixelIndex = y * width + x;
-      for (let c = 0; c < numChannels; c++) {
-        out[c * pixelsPerChannel + pixelIndex] = view.getUint16(((y * numChannels + c) * width + x) * INT16_SIZE, true);
-      }
-    }
-  }
-  return out;
-}
-
-/**
- * Rearrange scanline-major, channel-major-per-scanline float32 bytes to whole-block channel-planar uint16 (low/high 16 bits per float).
- * Output layout per channel: [lo0, hi0, lo1, hi1, ...] for wavelet with stride 2.
- */
-function rearrangeFloat32ToChannelPlanarU16(
-  src: Uint8Array,
-  width: number,
-  blockHeight: number,
-  numChannels: number,
-): Uint16Array {
-  const pixelsPerChannel = width * blockHeight;
-  const u16sPerChannel = pixelsPerChannel * 2;
-  const totalU16 = numChannels * u16sPerChannel;
-  const out = new Uint16Array(totalU16);
-  const view = new DataView(src.buffer, src.byteOffset, src.byteLength);
-
-  for (let y = 0; y < blockHeight; y++) {
-    for (let x = 0; x < width; x++) {
-      const pixelIndex = y * width + x;
-      for (let c = 0; c < numChannels; c++) {
-        const bits = view.getUint32(((y * numChannels + c) * width + x) * FLOAT32_SIZE, true);
-        const lo = bits & 0xffff;
-        const hi = (bits >> 16) & 0xffff;
-        const base = c * u16sPerChannel + pixelIndex * 2;
-        out[base] = lo;
-        out[base + 1] = hi;
-      }
-    }
-  }
-  return out;
-}
-
-/**
- * Compress a scanline block using PIZ (16-bit half or 32-bit float per channel).
- * Input: scanline-major, channel-major-per-scanline bytes (same convention as every other codec).
- * - For HALF channels: 2 bytes per channel value (raw half-float bytes).
- * - For FLOAT channels: 4 bytes per channel value (raw float32, little-endian).
- */
+/** Encode scanline-major input, with each row in channel order. */
 export function compressPizBlock(
   rawInterleaved: Uint8Array,
   width: number,
   blockHeight: number,
   channels: ExrChannel[],
 ): Uint8Array {
-  const numChannels = channels.length;
-  const pixelsPerChannel = width * blockHeight;
-  const primaryChannel = channels[0];
-  if (!primaryChannel) {
-    throw new Error('compressPizBlock: no channels');
+  if (!channels.length) throw new Error('compressPizBlock: no channels');
+  const { planes, totalWords: totalU16 } = pizLayout(channels, width, blockHeight);
+  const planar = new Uint16Array(totalU16);
+  const input = new DataView(rawInterleaved.buffer, rawInterleaved.byteOffset, rawInterleaved.byteLength);
+  let offsetIn = 0;
+  for (let y = 0; y < blockHeight; y++) {
+    for (const { start, lineWords } of planes) {
+      const base = start + y * lineWords;
+      for (let x = 0; x < lineWords; x++, offsetIn += INT16_SIZE) planar[base + x] = input.getUint16(offsetIn, true);
+    }
   }
-  const isFloat = primaryChannel.pixelType === FLOAT;
-  const totalU16 = isFloat ? pixelsPerChannel * numChannels * 2 : pixelsPerChannel * numChannels;
-
-  const planar = isFloat
-    ? rearrangeFloat32ToChannelPlanarU16(rawInterleaved, width, blockHeight, numChannels)
-    : rearrangeToChannelPlanar(rawInterleaved, width, blockHeight, channels);
 
   const bitmap = new Uint8Array(BITMAP_SIZE);
   const minNonZero = { value: 0 };
@@ -304,17 +239,9 @@ export function compressPizBlock(
   const maxValue = forwardLutFromBitmap(bitmap, lut);
   applyLutForward(lut, planar, totalU16);
 
-  if (isFloat) {
-    const wcount = 2;
-    for (let c = 0; c < numChannels; c++) {
-      const channelOffset = c * (pixelsPerChannel * wcount);
-      wav2Encode(planar, channelOffset, width, wcount, blockHeight, width * wcount, maxValue);
-      wav2Encode(planar, channelOffset + 1, width, wcount, blockHeight, width * wcount, maxValue);
-    }
-  } else {
-    for (let c = 0; c < numChannels; c++) {
-      const channelOffset = c * pixelsPerChannel;
-      wav2Encode(planar, channelOffset, width, 1, blockHeight, width, maxValue);
+  for (const { start, stride, lineWords } of planes) {
+    for (let word = 0; word < stride; word++) {
+      wav2Encode(planar, start + word, width, stride, blockHeight, lineWords, maxValue);
     }
   }
 

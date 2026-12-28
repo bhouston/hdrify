@@ -14,7 +14,12 @@ const WINDOW_SIZE = 1 << 20;
 const WINDOW_MASK = WINDOW_SIZE - 1;
 const MAX_CLUSTERS = 256;
 
-/** ceil(log2(x + 1)): the number of bits needed to represent `x`. */
+/**
+ * ceil(log2(x + 1)): the number of bits needed to represent `x`.
+ * @requires x >= 0 && x <= 4294967295
+ * @ensures result >= 0 && result <= 32
+ * @ensures (result === 0) === (x === 0)
+ */
 function addLog2Ceil(x: number): number {
   return x === 0 ? 0 : 32 - Math.clz32(x);
 }
