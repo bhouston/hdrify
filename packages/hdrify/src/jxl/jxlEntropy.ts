@@ -19,6 +19,7 @@ const MAX_CLUSTERS = 256;
  * @requires x >= 0 && x <= 4294967295
  * @ensures result >= 0 && result <= 32
  * @ensures (result === 0) === (x === 0)
+ * @ensures (x >= 64) === (result >= 7)
  */
 function addLog2Ceil(x: number): number {
   return x === 0 ? 0 : 32 - Math.clz32(x);
@@ -649,7 +650,12 @@ export class JxlEntropyDecoder {
 // ---------------------------------------------------------------------------------------------
 // Permutations (C.3.3 / libjxl ReadPermutation, DecodeLehmerCode)
 
-/** GetContext(x) = min(7, ceil(log2(x + 1))). */
+/**
+ * GetContext(x) = min(7, ceil(log2(x + 1))).
+ * @requires x >= 0 && x <= 4294967295
+ * @ensures 0 <= result && result <= 7
+ * @ensures (x >= 64) === (result === 7)
+ */
 function permutationContext(x: number): number {
   return Math.min(7, addLog2Ceil(x));
 }

@@ -45,6 +45,9 @@ export function getBlockHeight(compression: number): number {
 
 /**
  * Get the number of blocks for the given image height and compression.
+ * @requires height >= 1 && height <= 2147483647
+ * @ensures result >= 1 && result <= height
+ * @ensures compression !== DWAB_COMPRESSION || (result - 1) * 256 < height && height <= result * 256
  */
 export function getBlockCount(height: number, compression: number): number {
   const blockHeight = getBlockHeight(compression);

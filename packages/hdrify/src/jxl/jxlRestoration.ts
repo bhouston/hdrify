@@ -4,9 +4,21 @@
  * Ported from jxl-oxide jxl-render/filter (gabor.rs, epf.rs) and libjxl epf.cc.
  */
 
-/** Spec Mirror(): reflects an out-of-range coordinate into `[0, n)` (-1 -> 0, n -> n-1). */
+/**
+ * Spec Mirror(): reflects an out-of-range coordinate into `[0, n)` (-1 -> 0, n -> n-1).
+ * @requires n > 0 && n <= 2147483647 && i >= -2147483648 && i <= 2147483647
+ * @ensures result >= 0 && result < n
+ * @ensures i < 0 || i >= n || result === i
+ * @ensures i !== -1 || result === 0
+ * @ensures i !== n || result === n - 1
+ */
 export function mirrorCoord(i: number, n: number): number {
   let c = i;
+  /** @invariant c >= -2147483648 && c <= 2147483647
+   * @invariant i < 0 || i >= n || c === i
+   * @invariant i !== -1 || c === -1 || c === 0
+   * @invariant i !== n || c === n || c === n - 1
+   * @decreases c < 0 ? -c : c */
   while (c < 0 || c >= n) c = c < 0 ? -c - 1 : 2 * n - 1 - c;
   return c;
 }
