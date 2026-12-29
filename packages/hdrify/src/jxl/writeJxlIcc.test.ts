@@ -85,3 +85,18 @@ it('retains profiles with high effort, integer samples and multiple Modular grou
   expect(decoded.metadata?.iccProfile).toEqual(iccProfile);
   expect(decoded.data[3]).toBeCloseTo(Math.round(data[3] * 255) / 255, 6);
 });
+
+it('defaults bitDepth to uint16 instead of float16 for ICC-encoded samples', () => {
+  const iccProfile = load('adobe_rgb');
+  const data = samples();
+  const bytes = writeJxlEncoded({ width: 8, height: 8, data, iccProfile });
+  const h = header(bytes);
+  expect(h.bitDepth.bitsPerSample).toBe(16);
+  expect(h.bitDepth.floatSample).toBe(false);
+  expect(h.icc).toEqual(iccProfile);
+  const decoded = readJxl(bytes);
+  expect(decoded.metadata?.bitsPerSample).toBe(16);
+  expect(decoded.metadata?.floatSample).toBe(false);
+  expect(decoded.metadata?.iccProfile).toEqual(iccProfile);
+  expect(decoded.data[3]).toBeCloseTo(Math.round(data[3] * 65535) / 65535, 6);
+});

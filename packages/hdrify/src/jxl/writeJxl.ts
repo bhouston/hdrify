@@ -41,7 +41,8 @@ export interface WriteJxlOptions {
    */
   distance?: number;
   /**
-   * Source sample format. 'float16' (default) rounds to half floats like EXR HALF;
+   * Source sample format. 'float16' (default for {@link writeJxl}) rounds to half floats like EXR HALF;
+   * {@link writeJxlEncoded} defaults to 'uint16' for integer ICC-encoded code values in [0, 1];
    * 'float32' keeps source precision; 'uint16'/'uint8' clamp to [0, 1] and quantize.
    * Lossless RGB and alpha preserve these samples exactly. Lossy RGB is additionally
    * quantized according to distance; alpha still preserves the selected sample format.
@@ -147,7 +148,7 @@ export interface JxlEncodedImage {
  * it replaces negative and non-finite values in place.
  *
  * @param image - Caller-encoded RGBA samples and a matching raw RGB ICC profile.
- * @param options - Lossless encoding options, with sanitization disabled by default.
+ * @param options - Lossless encoding options (`bitDepth` defaults to `'uint16'`, `sanitize` defaults to `false`).
  * @returns JPEG XL codestream or container bytes retaining the supplied profile.
  * @example
  * ```ts
@@ -170,7 +171,7 @@ export function writeJxlEncoded(image: JxlEncodedImage, options: WriteJxlOptions
     throw new Error('writeJxlEncoded: ICC profile has trailing bytes');
   return writeJxlImage(
     { ...image, linearColorSpace: 'linear-rec709' },
-    { ...options, sanitize: options.sanitize ?? false },
+    { ...options, bitDepth: options.bitDepth ?? 'uint16', sanitize: options.sanitize ?? false },
     image.iccProfile,
   );
 }
