@@ -283,8 +283,8 @@ importers:
         specifier: ^18.2.0
         version: 18.2.0
       yargs-file-commands:
-        specifier: ^2.1.0
-        version: 2.1.0(yargs@18.2.0)
+        specifier: ^2.1.2
+        version: 2.1.2(yargs@18.2.0)
     devDependencies:
       '@types/yargs':
         specifier: ^17.0.35
@@ -494,8 +494,8 @@ importers:
         specifier: ^4.3.5
         version: 4.3.5
       tanstack-router-ga4:
-        specifier: ^1.6.2
-        version: 1.6.2(@tanstack/react-router@1.172.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)
+        specifier: ^1.6.5
+        version: 1.6.5(@tanstack/react-router@1.172.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)
       tw-animate-css:
         specifier: ^1.4.0
         version: 1.4.0
@@ -9318,9 +9318,9 @@ packages:
   tailwindcss@4.3.5:
     resolution: {integrity: sha512-FcQk9BuffmEHJP2G0XmB2SplU1aLTI7j07Kunk+U74Ny+XiWOtzXz9aujFZ/avntw1e2cOv/3PkgzflQ7gX2vQ==}
 
-  tanstack-router-ga4@1.6.2:
-    resolution: {integrity: sha512-MLLMK9jl4wQmDqn5M+8/JBOUqUR+IzVo7G1Nc9ii97nw5ZL0Lf7yFbvY4pcP+O3qt4aSF8oWKvp2TfBYRk6Z3Q==}
-    engines: {node: '>=20.0.0'}
+  tanstack-router-ga4@1.6.5:
+    resolution: {integrity: sha512-Zfm3/e0zv8TAFl2yJKujJgemAbsb/bjF8PWgsk4QqECUsvOquMR29y/+0mfUmlbCH/Z8Lz29SXcaPFA1QAvrDw==}
+    engines: {node: '>=22'}
     peerDependencies:
       '@tanstack/react-router': '>=1'
       react: '>=18'
@@ -10102,14 +10102,8 @@ packages:
     engines: {node: '>= 14.6'}
     hasBin: true
 
-  yargs-file-commands@2.1.0:
-    resolution: {integrity: sha512-4ips0PL6c2epNK/dF6H+YNDtbdursTpG84ovw73xJFaeaiJgOwFN7awC8WuPcvqo8MCDAy9ztSub61C2tnaUYA==}
-    engines: {node: '>=22.0.0'}
-    peerDependencies:
-      yargs: ^18.0.0
-
-  yargs-file-commands@2.1.1:
-    resolution: {integrity: sha512-vKt/Cnj0jcBlPU1zXOKmpW02yAipiWYeHauDqxY5wVKRvA2jwm9lY7FuMTULpRKikbV/l3oGtV+pfx805Q6W3w==}
+  yargs-file-commands@2.1.2:
+    resolution: {integrity: sha512-qEur7XeUt2F0UAuKsEaLu4WFx2h+EiCT8XJjNnpbK4MzhbSjO1JN8RRQItGK2MZnmKxVbY2mDs9EvD3LfzL7Sg==}
     engines: {node: '>=22'}
     peerDependencies:
       yargs: ^18.0.0
@@ -20605,7 +20599,7 @@ snapshots:
 
   tailwindcss@4.3.5: {}
 
-  tanstack-router-ga4@1.6.2(@tanstack/react-router@1.172.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1):
+  tanstack-router-ga4@1.6.5(@tanstack/react-router@1.172.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1):
     dependencies:
       '@tanstack/react-router': 1.172.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       react: 19.3.1
@@ -21004,7 +20998,7 @@ snapshots:
       '@clidoc/yargs': 1.1.3
       '@verifyscript/core': 0.0.19
       yargs: 18.2.0
-      yargs-file-commands: 2.1.1(yargs@18.2.0)
+      yargs-file-commands: 2.1.2(yargs@18.2.0)
 
   verkit@0.5.0: {}
 
@@ -21322,11 +21316,7 @@ snapshots:
 
   yaml@2.9.1: {}
 
-  yargs-file-commands@2.1.0(yargs@18.2.0):
-    dependencies:
-      yargs: 18.2.0
-
-  yargs-file-commands@2.1.1(yargs@18.2.0):
+  yargs-file-commands@2.1.2(yargs@18.2.0):
     dependencies:
       yargs: 18.2.0
 
