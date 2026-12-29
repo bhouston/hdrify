@@ -192,9 +192,6 @@ importers:
       '@commitlint/config-conventional':
         specifier: ^21.2.4
         version: 21.2.4
-      '@rattlescript/cli':
-        specifier: 0.0.17
-        version: 0.0.17
       '@semantic-release/commit-analyzer':
         specifier: ^13.0.1
         version: 13.0.1(semantic-release@25.0.9(supports-color@8.1.1)(typescript@7.1.2))(supports-color@8.1.1)
@@ -261,6 +258,9 @@ importers:
       typescript:
         specifier: 7.1.2
         version: 7.1.2
+      verifyscript:
+        specifier: 0.0.19
+        version: 0.0.19
       vitest:
         specifier: ^5.1.2
         version: 5.1.2(@types/node@22.20.5)(@vitest/coverage-v8@5.1.2)(jsdom@27.4.0(@noble/hashes@1.8.0)(supports-color@8.1.1))(vite@8.4.5(@types/node@22.20.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))
@@ -2117,6 +2117,10 @@ packages:
     cpu: [x64]
     os: [win32]
 
+  '@eslint-community/regexpp@4.12.4':
+    resolution: {integrity: sha512-1qH3WeISXHFS8P3QI0lntHlMrlfTh1OarxlRbPNDEkSCqoyXC3apBE7MDyRKOL8HpuW48aQtff30wvEFww/4ww==}
+    engines: {node: ^12.0.0 || ^14.0.0 || >=16.0.0}
+
   '@exodus/bytes@1.16.0':
     resolution: {integrity: sha512-IcpW84uEn3N7ETtNZMlxKhfl6Pec8rUNGOTBtWbK1FKhJxIFAptZyVrvVRVBimAJxJCgc3PxepxkdWWG4DVzfA==}
     engines: {node: ^20.19.0 || ^22.12.0 || >=24.0.0}
@@ -3874,15 +3878,6 @@ packages:
   '@radix-ui/rect@1.1.3':
     resolution: {integrity: sha512-JtyZR+mqgBibTo8xea3B6ZRmzZiM/YeVBtUkas6zMuXjAlfIFIW2FgqeM9eLyvEaYX66vr6DJMK+4U6LV0KhNw==}
 
-  '@rattlescript/cli@0.0.17':
-    resolution: {integrity: sha512-t/inwbMTcIPI9NGBjkyJLgLkyh9SFTwsj6zwVIzuaj2YDEUXC/cRro3jHRfZfJhYLH1G7KpPI8/lpAwKfiCv1g==}
-    engines: {node: '>=22.12'}
-    hasBin: true
-
-  '@rattlescript/core@0.0.17':
-    resolution: {integrity: sha512-/Ho1ZluGHieEZzmklI9oLYluS5YLE73DOECjQNSWYc+G6KKXWmxUNBibGnnajZnHAdkJVkk0aeXISADwzixpBg==}
-    engines: {node: '>=22.12'}
-
   '@rolldown/binding-android-arm-eabi@1.5.1':
     resolution: {integrity: sha512-ZGJ1GJMeVhFHiNbnHbct7YzanG2lBXfP1hiKVck278QOe2jQhPttXQ+euA1UbwrR9QgL057bMzJZVICpFnbXAQ==}
     engines: {node: ^20.19.0 || >=22.12.0}
@@ -4679,6 +4674,10 @@ packages:
 
   '@ungap/structured-clone@1.4.0':
     resolution: {integrity: sha512-1mEZtMKPM09vDmQt5y7YvmN2+DFTP7Tg0EWXdic8/C6VRnpb33e4ghisCIE3WZjsE2N8mf+QV1Zqh7ZFYLWInQ==}
+
+  '@verifyscript/core@0.0.19':
+    resolution: {integrity: sha512-IuMvtUvD9EsD4D/NNJoXJDutienL81V+mqggm8etEZG/CrKtQGnkMYVhGAx4tD48IBVoGt96ZvPPICGAHEtsYw==}
+    engines: {node: '>=22.12'}
 
   '@visulima/fs@5.1.0':
     resolution: {integrity: sha512-KJmLA9iJAwx+GOhjLT1kcqBhY/s1uOU8eJrBz+TeyZX0h2p5USYKHlNd1p+VaB4/9ltl1MR4oRuXgY5jLP0vOA==}
@@ -8740,6 +8739,10 @@ packages:
   recma-stringify@1.0.0:
     resolution: {integrity: sha512-cjwII1MdIIVloKvC9ErQ+OgAtwHBmcZ0Bg4ciz78FtbT8In39aAYbaA7zvxQ61xVMSPE8WxhLwLbhif4Js2C+g==}
 
+  refa@0.12.1:
+    resolution: {integrity: sha512-J8rn6v4DBb2nnFqkqwy6/NnTYMcgLA+sLr0iIO41qpv0n+ngb7ksag2tMRl0inb1bbO/esUwzW1vbJi7K0sI0g==}
+    engines: {node: ^12.0.0 || ^14.0.0 || >=16.0.0}
+
   reflect-metadata@0.2.2:
     resolution: {integrity: sha512-urBwgfrvVP/eAyXx4hluJivBKzuEbSQs9rKWCrCkbSxNv8mxPcUZKeuoF3Uy4mJl3Lwprp6yy5/39VWigZ4K6Q==}
 
@@ -9761,6 +9764,11 @@ packages:
   vary@1.1.2:
     resolution: {integrity: sha512-BNGbWLfd0eUPabhkXUVm0j8uuvREyTh5ovRa/dyow/BqAbZJyC+5fU+IzQOzmAKzYqYRAISoRhdQr3eIZ/PXqg==}
     engines: {node: '>= 0.8'}
+
+  verifyscript@0.0.19:
+    resolution: {integrity: sha512-hRBzQ/RseUTVjcK72Jz+NYhmkRxZC7r4mEky5wqOqp2qiERaZIptgISuLmAPAeXYClgwhpUm4ZV8R3vQBkZ4mQ==}
+    engines: {node: '>=22.12'}
+    hasBin: true
 
   verkit@0.5.0:
     resolution: {integrity: sha512-u4J1hr6Y+C/hit34GwL3eIcUf3wngT8TlYUjK7tk0jxydKLAq3sYvifjdTDA6U3KCKRcQCQDGf/srjxfZF3l7g==}
@@ -12810,6 +12818,8 @@ snapshots:
   '@esbuild/win32-x64@0.28.2':
     optional: true
 
+  '@eslint-community/regexpp@4.12.4': {}
+
   '@exodus/bytes@1.16.0(@noble/hashes@1.8.0)':
     optionalDependencies:
       '@noble/hashes': 1.8.0
@@ -14461,19 +14471,6 @@ snapshots:
 
   '@radix-ui/rect@1.1.3': {}
 
-  '@rattlescript/cli@0.0.17':
-    dependencies:
-      '@clidoc/core': 1.1.3
-      '@clidoc/yargs': 1.1.3
-      '@rattlescript/core': 0.0.17
-      yargs: 18.2.0
-      yargs-file-commands: 2.1.1(yargs@18.2.0)
-
-  '@rattlescript/core@0.0.17':
-    dependencies:
-      typescript: 6.0.3
-      z3-solver: 5.5.0
-
   '@rolldown/binding-android-arm-eabi@1.5.1':
     optional: true
 
@@ -15268,6 +15265,13 @@ snapshots:
       - supports-color
 
   '@ungap/structured-clone@1.4.0': {}
+
+  '@verifyscript/core@0.0.19':
+    dependencies:
+      '@eslint-community/regexpp': 4.12.4
+      refa: 0.12.1
+      typescript: 6.0.3
+      z3-solver: 5.5.0
 
   '@visulima/fs@5.1.0(ini@7.0.0)(json5@2.2.3)(jsonc-parser@3.3.1)(yaml@2.9.1)':
     dependencies:
@@ -19874,6 +19878,10 @@ snapshots:
       unified: 11.0.5
       vfile: 6.0.3
 
+  refa@0.12.1:
+    dependencies:
+      '@eslint-community/regexpp': 4.12.4
+
   reflect-metadata@0.2.2: {}
 
   regenerate-unicode-properties@10.3.0:
@@ -20989,6 +20997,14 @@ snapshots:
   value-equal@1.0.1: {}
 
   vary@1.1.2: {}
+
+  verifyscript@0.0.19:
+    dependencies:
+      '@clidoc/core': 1.1.3
+      '@clidoc/yargs': 1.1.3
+      '@verifyscript/core': 0.0.19
+      yargs: 18.2.0
+      yargs-file-commands: 2.1.1(yargs@18.2.0)
 
   verkit@0.5.0: {}
 

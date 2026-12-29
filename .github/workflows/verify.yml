@@ -1,4 +1,4 @@
-name: RattleScript
+name: VerifyScript
 
 on:
   pull_request:
@@ -10,7 +10,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: rattlescript-${{ github.ref }}
+  group: verifyscript-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -29,9 +29,9 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - id: report
-        uses: bhouston/rattlescript@ccfc558d66e12fb92ec1cf6a2c33712b09ef09e7 # v0.0.17
+        uses: bhouston/verifyscript@d786aea1753d74b6390f8d0648358cad71c0d989 # v0.0.19
         with:
-          version: '0.0.17'
+          version: '0.0.19'
           args: --safe-integer --project packages/hdrify
 
   badge:
@@ -41,6 +41,6 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: bhouston/rattlescript/badge@ccfc558d66e12fb92ec1cf6a2c33712b09ef09e7 # v0.0.17
+      - uses: bhouston/verifyscript/badge@d786aea1753d74b6390f8d0648358cad71c0d989 # v0.0.19
         with:
           coverage: ${{ needs.verify.outputs.coverage }}
