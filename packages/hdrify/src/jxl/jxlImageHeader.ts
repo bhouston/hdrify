@@ -294,7 +294,9 @@ function enumOf<T>(table: Record<number, T> | T[], v: number, what: string): T {
   return r;
 }
 
-/** The all_default ColorEncoding: sRGB, D65, relative intent. */
+/** The all_default ColorEncoding: sRGB, D65, relative intent.
+ * @ensures result.colorSpace === 'rgb' && result.transferFunction === 'srgb'
+ */
 export function defaultColorEncoding(): JxlColorEncoding {
   return {
     wantIcc: false,

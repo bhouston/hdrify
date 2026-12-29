@@ -402,6 +402,10 @@ export interface ReadJxlOptions {
 
 const DEFAULT_MAX_PIXELS = 2 ** 28;
 
+/**
+ * @requires width >= 0 && height >= 0 && width <= 16777216 && height <= 16777216
+ * @ensures width * height <= maxPixels
+ */
 function checkPixels(width: number, height: number, maxPixels: number): void {
   if (width * height > maxPixels) throw new Error(`JXL: image exceeds maxPixels (${width}x${height} > ${maxPixels})`);
 }

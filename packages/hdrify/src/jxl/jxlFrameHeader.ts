@@ -92,6 +92,11 @@ const FLAG_SPLINES = 0x10;
 const FLAG_USE_LF_FRAME = 0x20;
 const FLAG_SKIP_ADAPTIVE_LF_SMOOTHING = 0x80;
 
+/**
+ * @requires flags >= 0 && bit > 0
+ * @ensures flags >= bit || !result
+ * @ensures flags !== bit || result
+ */
 const hasFlag = (flags: number, bit: number) => Math.floor(flags / bit) % 2 === 1;
 const FRAME_TYPES: JxlFrameType[] = ['regular', 'lf', 'referenceOnly', 'skipProgressive'];
 const BLEND_MODES: JxlBlendMode[] = ['replace', 'add', 'blend', 'mulAdd', 'mul'];
@@ -401,6 +406,12 @@ export function frameDimensions(fh: JxlFrameHeader): JxlFrameDimensions {
   };
 }
 
+/**
+ * @requires idx >= 0 && idx <= 65535 && perRow > 0 && perRow <= 65536 && dim > 0 && dim <= 65536
+ * @requires width >= 0 && width <= 4294967296 && height >= 0 && height <= 4294967296
+ * @ensures result.width <= dim && result.height <= dim
+ * @ensures result.x >= 0 && result.y >= 0
+ */
 function rectIn(idx: number, perRow: number, dim: number, width: number, height: number): JxlRect {
   const x = (idx % perRow) * dim;
   const y = Math.floor(idx / perRow) * dim;

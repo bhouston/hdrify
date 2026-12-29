@@ -89,6 +89,10 @@ export function lfContext(bc: JxlHfBlockContext, qx: number, qy: number, qb: num
   return (countAbove(tx, qx) * (tb.length + 1) + countAbove(tb, qb)) * (ty.length + 1) + countAbove(ty, qy);
 }
 
+/**
+ * @ensures -128 <= result && result <= 127
+ * @ensures result === (v < -128 ? -128 : v > 127 ? 127 : v)
+ */
 const clamp8 = (v: number) => Math.max(-128, Math.min(127, v));
 const ceilLog2 = (n: number) => (n <= 1 ? 0 : 32 - Math.clz32(n - 1));
 

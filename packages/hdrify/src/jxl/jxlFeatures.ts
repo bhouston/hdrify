@@ -188,6 +188,9 @@ export function readSplines(br: JxlBitReader, fh: JxlFrameHeader): JxlSplines {
   return { quantAdjustment, startingPoints, splines, imageSize: d.upsampledWidth * d.upsampledHeight };
 }
 
+/**
+ * @ensures -8388608 < x && x < 8388608 && -8388608 < y && y < 8388608
+ */
 function validatePos(x: number, y: number): void {
   const lim = 2 ** 23;
   if (Math.abs(x) >= lim || Math.abs(y) >= lim) throw new Error('JXL: spline coordinates out of bounds');

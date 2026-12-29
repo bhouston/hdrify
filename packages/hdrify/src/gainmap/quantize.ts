@@ -9,6 +9,11 @@
 /**
  * Quantize a float in [0, 1] to 0–255 using round-to-nearest.
  * Values are clamped to [0, 1] before rounding.
+ * @numeric float64
+ * @requires Number.isFinite(x)
+ * @ensures result >= 0 && result <= 255
+ * @ensures x > 0 || result === 0
+ * @ensures x < 1 || result === 255
  */
 export function quantizeFloatToU8(x: number): number {
   const clamped = Math.max(0, Math.min(1, x));
@@ -18,6 +23,11 @@ export function quantizeFloatToU8(x: number): number {
 /**
  * Dequantize a byte 0–255 to float [0, 1].
  * Inverse of quantizeFloatToU8 (up to rounding).
+ * @numeric float64
+ * @requires Number.isFinite(b)
+ * @ensures 0 <= result && result <= 1
+ * @ensures b > 0 || result === 0
+ * @ensures b < 255 || result === 1
  */
 export function dequantizeU8ToFloat(b: number): number {
   return Math.max(0, Math.min(255, b)) / 255;
