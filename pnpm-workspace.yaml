@@ -33,8 +33,8 @@ minimumReleaseAgeExclude:
   - yargs-file-commands
   - '@clidoc/core@1.1.0'
   - '@clidoc/yargs@1.1.0'
-  - 'verifyscript@0.0.19'
-  - '@verifyscript/core@0.0.19'
+  - 'verifyscript@0.0.21'
+  - '@verifyscript/core@0.0.21'
 
   # Docusaurus transitively uses core-js; its optional donation postinstall is unnecessary.
 
