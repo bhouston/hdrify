@@ -187,7 +187,12 @@ export const JXL_DEFAULT_QUANT_ENCODINGS: readonly JxlQuantEncoding[] = [
   commonSeq(2.6 * 23629.073922049844, 2.6 * 8611.323871001005, 2.6 * 4492.248644553863),
 ];
 
-/** libjxl Mult: maps a relative band parameter to a multiplier. */
+/** libjxl Mult: maps a relative band parameter to a multiplier.
+ * @numeric float64
+ * @requires Number.isFinite(v)
+ * @ensures v > 0 || Object.is(result, 1 / (1 - v))
+ * @ensures v <= 0 || result === v + 1
+ */
 export function quantMult(v: number): number {
   return v > 0 ? 1 + v : 1 / (1 - v);
 }

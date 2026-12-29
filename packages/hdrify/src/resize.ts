@@ -12,6 +12,11 @@ export interface ResizeImageOptions {
   filter?: ResizeFilter;
 }
 
+/**
+ * @numeric float64
+ * @requires -3 <= x && x <= 3
+ * @ensures x !== 0 || result === 1
+ */
 function sinc(x: number): number {
   if (x === 0) return 1;
   const px = Math.PI * x;
@@ -20,11 +25,23 @@ function sinc(x: number): number {
 
 const LANCZOS_A = 3;
 
+/**
+ * @numeric float64
+ * @requires Number.isFinite(x)
+ * @ensures Math.abs(x) < 3 || result === 0
+ * @ensures x !== 0 || result === 1
+ */
 function lanczosKernel(x: number): number {
   if (x <= -LANCZOS_A || x >= LANCZOS_A) return 0;
   return sinc(x) * sinc(x / LANCZOS_A);
 }
 
+/**
+ * @numeric float64
+ * @ensures result >= 0 && result <= 1
+ * @ensures Math.abs(x) < 1 || result === 0
+ * @ensures x !== 0 || result === 1
+ */
 function triangleKernel(x: number): number {
   const ax = Math.abs(x);
   return ax < 1 ? 1 - ax : 0;

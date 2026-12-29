@@ -344,7 +344,10 @@ function inversePalette(img: ModularImage, t: Extract<TransformInfo, { kind: 'pa
 // ---------------------------------------------------------------------------------------------
 // Squeeze (libjxl transform/squeeze.{h,cc})
 
-/** SmoothTendency(B, a, n) from libjxl squeeze.h; C integer division truncates. */
+/** SmoothTendency(B, a, n) from libjxl squeeze.h; C integer division truncates.
+ * @requires -32768 <= B && B <= 32767 && -32768 <= a && a <= 32767 && -32768 <= n && n <= 32767
+ * @ensures B >= a && a >= n || B <= a && a <= n || result === 0
+ */
 export function smoothTendency(B: number, a: number, n: number): number {
   let diff = 0;
   if (B >= a && a >= n) {
