@@ -29,9 +29,9 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - id: report
-        uses: bhouston/verifyscript@d786aea1753d74b6390f8d0648358cad71c0d989 # v0.0.19
+        uses: bhouston/verifyscript@05f9ede574574eb147c129eac167192d677b820d # v0.0.21
         with:
-          version: '0.0.19'
+          version: '0.0.21'
           args: --safe-integer --project packages/hdrify
 
   badge:
@@ -41,6 +41,6 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: bhouston/verifyscript/badge@d786aea1753d74b6390f8d0648358cad71c0d989 # v0.0.19
+      - uses: bhouston/verifyscript/badge@05f9ede574574eb147c129eac167192d677b820d # v0.0.21
         with:
           coverage: ${{ needs.verify.outputs.coverage }}

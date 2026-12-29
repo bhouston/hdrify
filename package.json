@@ -51,7 +51,7 @@
     "semantic-release": "^25.0.9",
     "semver": "^7.8.6",
     "typescript": "7.1.2",
-    "verifyscript": "0.0.19",
+    "verifyscript": "0.0.21",
     "vitest": "^5.1.2"
   },
   "lint-staged": {
