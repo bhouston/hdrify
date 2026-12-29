@@ -28,7 +28,6 @@ const LANCZOS_A = 3;
 /**
  * @numeric float64
  * @requires Number.isFinite(x)
- * @requires x <= -3 || x >= 3 || (-3 <= x / 3 && x / 3 <= 3)
  * @ensures Math.abs(x) < 3 || result === 0
  * @ensures x !== 0 || result === 1
  */
