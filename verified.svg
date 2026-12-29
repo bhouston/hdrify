@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="186" height="20" role="img" aria-label="VerifyScript verified 4.82%">
+  <title>VerifyScript verified 4.82%</title>
+  <clipPath id="corners"><rect width="186" height="20" rx="3"/></clipPath>
+  <g clip-path="url(#corners)">
+    <rect width="126" height="20" fill="#464d55"/>
+    <rect x="126" width="60" height="20" fill="#096a74"/>
+  </g>
+  <g fill="white" text-anchor="middle" font-family="Verdana,DejaVu Sans,sans-serif" font-size="11">
+    <text x="63" y="14">VerifyScript verified</text>
+    <text x="156" y="14">4.82%</text>
+  </g>
+</svg>
