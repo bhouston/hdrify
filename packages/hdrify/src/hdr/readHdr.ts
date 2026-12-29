@@ -296,7 +296,11 @@ function RGBE_ReadHeader(
   return header;
 }
 
-/** Old RLE: illegal pixel has R=G=B=255, exponent = repeat count */
+/**
+ * Old RLE: illegal pixel has R=G=B=255, exponent = repeat count
+ * @requires offset >= 0 && offset <= buf.length - 3
+ * @ensures result === (buf[offset] === 255 && buf[offset + 1] === 255 && buf[offset + 2] === 255)
+ */
 function isOldRLEPixel(buf: Uint8Array, offset: number): boolean {
   return buf[offset] === 255 && buf[offset + 1] === 255 && buf[offset + 2] === 255;
 }

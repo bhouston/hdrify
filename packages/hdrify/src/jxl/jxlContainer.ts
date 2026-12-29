@@ -18,6 +18,9 @@ export interface JxlExtracted {
 
 const CONTAINER_SIGNATURE = [0, 0, 0, 0x0c, 0x4a, 0x58, 0x4c, 0x20, 0x0d, 0x0a, 0x87, 0x0a];
 
+/**
+ * @ensures result === (data.length >= prefix.length && prefix.every((value, index) => data[index] === value))
+ */
 function hasPrefix(data: Uint8Array, prefix: readonly number[]): boolean {
   return data.length >= prefix.length && prefix.every((b, i) => data[i] === b);
 }
