@@ -1,5 +1,10 @@
 # HDRify documentation website
 
+<p align="center">
+  <a href="https://codecov.io/gh/bhouston/hdrify"><img src="https://codecov.io/gh/bhouston/hdrify/branch/main/graph/badge.svg" alt="coverage"></a>
+  <a href="https://github.com/bhouston/hdrify/actions/workflows/verify.yml"><img src="https://raw.githubusercontent.com/bhouston/hdrify/verifyscript-badges/verified.svg" title="Repository verification coverage" alt="VerifyScript verified coverage"></a>
+</p>
+
 Docusaurus documentation and landing page for [hdrify.ben3d.ca](https://hdrify.ben3d.ca/). The website combines hand-written guides with API documentation generated from the core, ICC, and React package exports and source comments. The existing viewer and converter is retained at `/demo/`.
 
 ## Content

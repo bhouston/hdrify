@@ -1,5 +1,10 @@
 # HDRify live demo
 
+<p align="center">
+  <a href="https://codecov.io/gh/bhouston/hdrify"><img src="https://codecov.io/gh/bhouston/hdrify/branch/main/graph/badge.svg" alt="coverage"></a>
+  <a href="https://github.com/bhouston/hdrify/actions/workflows/verify.yml"><img src="https://raw.githubusercontent.com/bhouston/hdrify/verifyscript-badges/verified.svg" title="Repository verification coverage" alt="VerifyScript verified coverage"></a>
+</p>
+
 The existing viewer/converter is retained as a static Vite and React app, published with the Docusaurus site at https://hdrify.ben3d.ca/demo/.
 
 It supports drag-and-drop and file selection, sample images, exposure/tone mapping controls, metadata, and EXR/HDR/Ultra HDR/WebP downloads. Files are processed locally using hdrify and hdrify-react. The canvas uses the 2D API.
