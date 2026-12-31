@@ -1,5 +1,10 @@
 # hdrify-icc
 
+<p align="center">
+  <a href="https://codecov.io/gh/bhouston/hdrify"><img src="https://codecov.io/gh/bhouston/hdrify/branch/main/graph/badge.svg" alt="coverage"></a>
+  <a href="https://github.com/bhouston/hdrify/actions/workflows/verify.yml"><img src="https://raw.githubusercontent.com/bhouston/hdrify/verifyscript-badges/verified.svg" title="Repository verification coverage" alt="VerifyScript verified coverage"></a>
+</p>
+
 Read, edit, and write ICC v2/v4 profile data in pure TypeScript, in browsers and Node.js. Preserve unknown tags without native bindings.
 
 This package handles profile data; applications provide pixel color management.
