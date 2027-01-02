@@ -15,7 +15,6 @@ import {
 import { encodeTransfer } from './jxlColor.js';
 import type { JxlExtraChannel } from './readJxl.js';
 import {
-  JXL_ENC_TRANSFERS,
   jxlIntensityTarget,
   type JxlEncBitDepth,
   type JxlEncTransfer,
@@ -253,9 +252,9 @@ function writeJxlImage(image: HdrifyImage, options: WriteJxlOptions, iccProfile?
     ...extras.map((ec) => toPlane(ec.data, 1, 0, numPixels, format)),
   ];
 
-  const transfer = iccProfile ? 'linear' : (options.transferFunction ?? (bitDepth.float ? 'linear' : 'srgb'));
-  if (!Object.hasOwn(JXL_ENC_TRANSFERS, transfer))
-    throw new Error(`writeJxl: unsupported transferFunction ${String(transfer)}`);
+  const transfer = iccProfile
+    ? 'linear'
+    : encoderTransfer(options.transferFunction ?? (bitDepth.float ? 'linear' : 'srgb'));
   const intensityTarget = jxlIntensityTarget(image);
 
   if (options.lossy) return writeVardctJxl(image, options, bitDepth, layout, ecPlanes, transfer);
@@ -732,4 +731,21 @@ function tokenize(
     }
   }
   return { contexts, values };
+}
+
+// Only forward known string literals to the encoder. Object keys alone
+// would also accept an object whose string conversion names a transfer.
+function encoderTransfer(value: unknown): JxlEncTransfer {
+  switch (value) {
+    case 'linear':
+      return 'linear';
+    case 'srgb':
+      return 'srgb';
+    case 'pq':
+      return 'pq';
+    case 'hlg':
+      return 'hlg';
+    default:
+      throw new Error(`writeJxl: unsupported transferFunction ${String(value)}`);
+  }
 }

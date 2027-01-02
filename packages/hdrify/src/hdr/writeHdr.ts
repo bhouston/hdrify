@@ -47,7 +47,12 @@ export function writeHdr(hdrifyImage: HdrifyImage): Uint8Array {
   return buffer;
 }
 
-/** Mantissa encode: decode is (byte+0.5)*factor/255 so encode byte = round(v*255/factor - 0.5) */
+/**
+ * Mantissa encode: decode is (byte+0.5)*factor/255 so encode byte = round(v*255/factor - 0.5)
+ * @numeric float64
+ * @ensures !(f > 0 && v === 0) || result === 0
+ * @ensures !(f > 0 && Number.isFinite(v)) || !Number.isNaN(result)
+ */
 function toMantissa(v: number, f: number): number {
   return Math.round((v / f) * 255 - 0.5);
 }
@@ -63,6 +68,13 @@ function toMantissa(v: number, f: number): number {
  * @param g - Green channel value (float)
  * @param b - Blue channel value (float)
  * @returns RGBE values as bytes
+ * @numeric float64
+ * @requires Number.isFinite(r) && Number.isFinite(g) && Number.isFinite(b)
+ * @ensures result.r >= 0 && result.r <= 255
+ * @ensures result.g >= 0 && result.g <= 255
+ * @ensures result.b >= 0 && result.b <= 255
+ * @ensures result.e === 0 || (result.e >= 128 && result.e <= 255)
+ * @ensures r !== 0 || g !== 0 || b !== 0 || (result.r === 0 && result.g === 0 && result.b === 0 && result.e === 0)
  */
 function floatToRGBE(r: number, g: number, b: number): { r: number; g: number; b: number; e: number } {
   // Shared exponent: scale is determined by the largest channel so all three mantissas use the same factor
