@@ -634,6 +634,8 @@ describe('writeJxl', () => {
     expect(() => writeJxl(ok, { lossy: true, effort: 'high' })).toThrow(/only supported for lossless/);
     expect(() => writeJxl(ok, { lossy: true, effort: 'standard' })).not.toThrow();
     expect(() => writeJxl(ok, { bitDepth: 'int7' as 'uint8' })).toThrow(/bitDepth/);
+    const metadata: Record<string, unknown> = { transferFunction: { toString: () => 'srgb' } };
+    expect(() => writeJxl(ok, metadata)).toThrow(/unsupported transferFunction/);
     expect(() => writeJxl(ok, { transferFunction: 'gamma' as 'srgb' })).toThrow(/transferFunction/);
   });
 });
