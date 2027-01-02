@@ -32,7 +32,6 @@ jobs:
         uses: bhouston/verifyscript@53d45601430e4ca2f0ae27fe6f38a21a6caee9e5 # v0.0.26
         with:
           version: '0.0.26'
-          args: --safe-integer --project packages/hdrify
 
   badge:
     needs: verify

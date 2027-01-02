@@ -9,7 +9,7 @@
     "dev": "pnpm -r --parallel dev",
     "clean": "rimraf dist packages/**/dist .nx node_modules packages/**/node_modules",
     "tsc": "pnpm -r tsc",
-    "verify": "vsc --safe-integer --project packages/hdrify",
+    "verify": "vsc",
     "test": "vitest run",
     "test:profile": "PROFILE=1 pnpm vitest run --no-coverage",
     "test:profile:main": "node --cpu-prof --cpu-prof-dir=./profile-output ./node_modules/vitest/vitest.mjs run --no-coverage",
